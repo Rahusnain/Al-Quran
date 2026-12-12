@@ -276,8 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", () => {
       showInformation(number, name);
     });
-
-    card.appendChild(button);
+card.appendChild(button);
   });
 
   // Urdu / English switch.
