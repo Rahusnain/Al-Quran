@@ -4,29 +4,642 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A free, simple Quran Surah PDF library.">
 <title>Al-Quran — Read & Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=optional">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<nav class="lux-nav"><a class="brand" href="#top"><span class="brand-mark">۞</span><span>AL-QURAN<small>THE NOBLE QURAN LIBRARY</small></span></a><div class="nav-links"><a href="#library">Surah Library</a><a href="#about">About</a><a href="#guide">Reading Guide</a><a href="#faq">FAQ</a></div><a class="nav-cta" href="#library">Explore Quran <span>↗</span></a></nav>
-<div id="top"></div>
-<header><div class="mark">۞</div><h1>Al-Quran</h1><p class="subtitle">A simple place to find and read the Holy Quran.<br>Browse all 114 Surahs and open their PDF editions.</p></header>
+<style>
+:root{--bg:#071b17;--panel:#102a24;--panel2:#16362d;--gold:#d8bd79;--cream:#f4efdf;--muted:#b9c8bd;--line:#29483d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#173b30 0,#071b17 58%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:54px 20px 34px;text-align:center;border-bottom:1px solid var(--line)}
+.mark{width:58px;height:58px;border:1px solid var(--gold);border-radius:18px;display:grid;place-items:center;margin:0 auto 16px;color:var(--gold);font-size:28px}
+h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,58px);font-weight:500;margin:0;color:var(--gold);letter-spacing:.4px}
+.subtitle{color:var(--muted);margin:12px auto 0;max-width:540px;line-height:1.6}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}
+.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.count{color:var(--muted);font-size:14px}
+input{width:min(100%,390px);background:#0c241e;color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:15px;outline:none}
+input:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.card{background:linear-gradient(135deg,var(--panel),#0d241e);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;align-items:center;gap:13px;min-width:0}
+.num{flex:0 0 42px;height:42px;border:1px solid #526c55;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-variant-numeric:tabular-nums}
+.info{min-width:0;flex:1}.name{font-weight:650;font-size:16px}.meaning{font-size:12px;color:var(--muted);margin-top:3px}
+.actions{display:flex;gap:7px;margin-top:10px}.btn{font-size:12px;text-decoration:none;border-radius:8px;padding:7px 10px;border:1px solid var(--line);color:var(--cream);background:var(--panel2)}.btn.primary{border-color:#8f7948;color:#f2d99c}
+footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:24px 16px;line-height:1.7}
+.notice{margin:0 0 20px;padding:12px 14px;border:1px solid #675a38;border-radius:12px;color:#e6d7ae;background:#302b1b;font-size:13px;line-height:1.5}
+.empty{color:var(--muted);padding:25px;text-align:center;display:none}
+[hidden]{display:none!important}
+@media(max-width:520px){header{padding-top:38px}.tools{align-items:stretch}input{width:100%}.card{padding:13px}}
 
-<div class="book-scene" aria-label="Decorative floating three-dimensional Quran book">
-  <div class="book-shadow"></div>
-  <div class="quran-book">
-    <div class="quran-pages"></div><div class="quran-spine"></div>
-    <div class="quran-cover"><div class="cover-decoration"><span>القرآن</span><small>الْكَرِيم</small></div></div>
+/* ===== PREMIUM 3D DESIGN ===== */
+body{background:radial-gradient(ellipse at 50% 8%,#205d43 0,transparent 48%),linear-gradient(145deg,#020d0a,#09271d 55%,#03130e);background-attachment:fixed}
+header{padding:55px 20px 45px;background:linear-gradient(180deg,#ffffff08,transparent);border-bottom:1px solid #d8bd7960}
+h1{text-shadow:0 5px 25px #d8bd7950;letter-spacing:3px}
+.mark{box-shadow:0 0 30px #d8bd7940,inset 0 0 15px #d8bd7920;transform:rotateY(-15deg) rotateX(10deg)}
+.wrap{max-width:1250px}
+.grid{gap:20px}
+.card{position:relative;background:linear-gradient(145deg,#194b37,#09251b 75%);border:1px solid #b99b5d65;border-radius:16px;box-shadow:0 12px 25px #0006,inset 0 1px 0 #ffffff20;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px #0009,0 0 25px #d8bd7930;border-color:#e4c77f}
+.num{box-shadow:3px 4px 0 #0005}
+.info{position:relative;z-index:3}
+.btn{transition:.25s ease}.btn:hover{transform:translateY(-3px);box-shadow:0 6px 15px #0005}
+.btn.primary{background:linear-gradient(135deg,#f0d99e,#a98542);color:#15271c}
+input{box-shadow:0 8px 25px #0004}footer{background:#020d0a55}
+
+</style>
+<style>
+/* ===== FULL-SCREEN INTRO PAGE (CLICK TO OPEN) ===== */
+body.intro-lock{overflow:hidden}
+#intro-screen{position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1d5c42 0%,#071c14 55%,#020a07 100%);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1),visibility .85s ease}
+#intro-screen.hidden{opacity:0;transform:scale(1.14);visibility:hidden;pointer-events:none}
+
+/* Moving radial light waves & golden burst */
+.intro-aura{position:absolute;width:min(760px,130vw);height:min(760px,130vw);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(226,194,122,.22) 0%,rgba(0,255,195,.09) 35%,transparent 68%);animation:auraPulse 5.5s ease-in-out infinite}
+.intro-ring{position:absolute;width:min(520px,95vw);height:min(520px,95vw);border-radius:50%;border:1px solid rgba(226,194,122,.22);pointer-events:none;animation:ringExpand 4.2s ease-out infinite}
+.intro-ring.r2{animation-delay:2.1s}
+.intro-burst{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,235,175,.85),rgba(226,194,122,.35) 35%,transparent 70%);transform:scale(.2);transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .75s ease}
+#intro-screen.blasting .intro-burst{opacity:1;transform:scale(2.4)}
+
+/* Moving golden particles */
+.intro-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.intro-particles span{position:absolute;bottom:-20px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff2c6,#d8b76c);box-shadow:0 0 12px rgba(226,194,122,.8);opacity:0;animation:floatParticle var(--dur,7s) linear var(--del,0s) infinite}
+
+.intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.intro-welcome{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:#00ffc3;margin:0 0 18px;font-weight:650;animation:introBlastIn .85s cubic-bezier(.16,1,.3,1) both}
+.intro-badge-wrap{position:relative;width:96px;height:96px;display:grid;place-items:center;margin-bottom:22px;animation:introBlastIn .95s cubic-bezier(.16,1,.3,1) .08s both}
+.intro-halo{position:absolute;inset:-8px;border-radius:30px;border:1px dashed rgba(226,194,122,.55);animation:slowSpin 18s linear infinite}
+.intro-badge{width:86px;height:86px;border-radius:26px;border:1px solid rgba(226,194,122,.85);background:linear-gradient(145deg,rgba(226,194,122,.24),rgba(7,27,20,.94));box-shadow:0 0 38px rgba(226,194,122,.28),0 22px 55px rgba(0,0,0,.6);display:grid;place-items:center;color:#f5df9f;font-size:40px}
+.intro-ar{font-family:'Amiri','Traditional Arabic',Georgia,serif;font-size:clamp(28px,4.5vw,46px);color:#f7e4b2;margin:0 0 10px;line-height:1.55;text-shadow:0 6px 26px rgba(0,0,0,.55);animation:introBlastIn 1s cubic-bezier(.16,1,.3,1) .18s both}
+.intro-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,6vw,68px);font-weight:600;letter-spacing:.04em;margin:0;background:linear-gradient(110deg,#fff3c8 10%,#e2c27a 48%,#fff3c8 88%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:introBlastIn 1.05s cubic-bezier(.16,1,.3,1) .28s both,goldSweep 5s ease-in-out infinite}
+
+.intro-note{max-width:650px;margin:14px auto 24px;padding:14px 20px;border-radius:16px;border:1px solid rgba(226,194,122,.28);background:rgba(7,27,20,.58);backdrop-filter:blur(8px);animation:introBlastIn 1.1s cubic-bezier(.16,1,.3,1) .34s both}
+.intro-note-ur{font-family:'jameel-noori-nastaleeq-regular','Jameel Noori Nastaleeq','Noto Nastaliq Urdu',sans-serif;font-size:clamp(19px,2.2vw,24px);line-height:2.1;color:#f6e9c8;margin:0 0 6px;direction:rtl}
+.intro-note-en{font-size:clamp(13px,1.3vw,14.5px);line-height:1.6;color:#c9d9cf;margin:0}
+.nav-intro-btn{background:rgba(226,194,122,.12);color:#f5e5b9;border:1px solid rgba(226,194,122,.38);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.nav-intro-btn:hover{background:rgba(226,194,122,.24);border-color:#f4dfaa;transform:translateY(-1px)}
+.intro-tag{color:#d1dfd3;font-size:clamp(13px,1.4vw,16px);margin:12px 0 30px;letter-spacing:.08em;text-transform:uppercase;animation:introBlastIn 1.1s cubic-bezier(.16,1,.3,1) .38s both}
+.intro-enter{position:relative;overflow:hidden;background:linear-gradient(135deg,#f5df9f,#c59b4e);color:#122217;border:1px solid #ffebb5;border-radius:999px;padding:14px 32px;font-size:15px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 0 30px rgba(226,194,122,.35),0 14px 30px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease,background .25s ease;animation:introBlastIn 1.15s cubic-bezier(.16,1,.3,1) .48s both}
+.intro-enter:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 42px rgba(226,194,122,.55),0 18px 36px rgba(0,0,0,.5);background:linear-gradient(135deg,#ffefbf,#dbb66b)}
+.intro-hint{margin-top:14px;font-size:12px;color:#9fb4a4;animation:introBlastIn 1.2s ease .6s both}
+
+@keyframes introBlastIn{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes auraPulse{0%,100%{transform:scale(.94);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes ringExpand{0%{transform:scale(.45);opacity:.65}100%{transform:scale(1.45);opacity:0}}
+@keyframes slowSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes goldSweep{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes floatParticle{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.85}85%{opacity:.6}100%{transform:translateY(-105vh) scale(1.1);opacity:0}}
+
+
+#intro-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* ===== WHOLE-WEBSITE POST-CLICK ENTRANCE & AMBIENT ANIMATIONS ===== */
+body.intro-lock .topbar,
+body.intro-lock .hero-copy,
+body.intro-lock .hero-visual,
+body.intro-lock .notice,
+body.intro-lock .tools,
+body.intro-lock .card{opacity:0;transform:translateY(30px) scale(.97)}
+
+.topbar,.hero-copy,.hero-visual,.notice,.tools{transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+body.site-entered .topbar{opacity:1;transform:none;transition-delay:.05s}
+body.site-entered .hero-copy{opacity:1;transform:none;transition-delay:.18s}
+body.site-entered .hero-visual{opacity:1;transform:none;transition-delay:.30s}
+body.site-entered .notice{opacity:1;transform:none;transition-delay:.42s}
+body.site-entered .tools{opacity:1;transform:none;transition-delay:.50s}
+
+.card.site-reveal{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .35s ease}
+.card.site-reveal.in{opacity:1;transform:translateY(0) scale(1)}
+
+/* Subtle ambient background canvas on main site */
+#site-bg-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+.topbar,.hero,.hero-divider,.wrap,footer{position:relative;z-index:1}
+
+/* Smooth cursor-tracking gold spotlight on Surah cards */
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(226,194,122,.17),rgba(0,255,195,.05) 45%,transparent 75%)}
+.card:hover::after{opacity:1}
+
+/* Calm shimmer on primary buttons */
+.btn.primary,.hero-btn.primary{position:relative;overflow:hidden}
+.btn.primary::after,.hero-btn.primary::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.36),transparent);transform:skewX(-20deg);transition:left .65s ease;pointer-events:none}
+.btn.primary:hover::after,.hero-btn.primary:hover::after{left:140%}
+
+
+/* ===== QURAN AYAH BANNER BELOW HERO ===== */
+.ayah-banner{width:min(1320px,92vw);margin:26px auto 0;padding:clamp(20px,3vw,30px);border:1px solid rgba(226,194,122,.42);border-radius:22px;background:linear-gradient(135deg,rgba(25,75,53,.72),rgba(8,28,20,.9));box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);text-align:center;position:relative;z-index:1;transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+body.intro-lock .ayah-banner{opacity:0;transform:translateY(30px) scale(.97)}
+body.site-entered .ayah-banner,body.site-entered .ayah-banner.reveal{opacity:1!important;transform:none!important;transition-delay:.36s}
+.ayah-label{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#00ffc3;margin:0 0 12px;font-weight:650}
+.ayah-ar{font-size:clamp(22px,3vw,32px);line-height:1.75;color:#f7e4b2;margin:0 0 12px;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+.ayah-ur{font-size:clamp(16px,1.7vw,20px);line-height:1.9;color:#f2ead5;margin:0 0 8px}
+.ayah-en{font-size:clamp(14px,1.2vw,16px);line-height:1.7;color:#c7d6c8;margin:0 0 10px;font-style:italic}
+.ayah-ref{font-size:12px;color:#e2c27a;letter-spacing:.08em;text-transform:uppercase;margin:0;font-weight:650}
+
+
+.hero-ayah{margin-top:18px;padding:15px 18px;border-radius:16px;border:1px solid rgba(226,194,122,.38);background:linear-gradient(135deg,rgba(24,72,51,.72),rgba(8,26,19,.88));box-shadow:0 12px 30px rgba(0,0,0,.32)}
+.hero-ayah-ar{font-size:clamp(20px,2.2vw,26px);line-height:1.7;color:#f7e4b2;margin:0 0 6px}
+.hero-ayah-ur{font-size:clamp(14px,1.3vw,17px);line-height:1.8;color:#f3ebd6;margin:0 0 6px}
+.hero-ayah-en{font-size:13px;line-height:1.55;color:#c7d6c8;margin:0}
+.hero-ayah-en span{color:#e2c27a;font-weight:650}
+
+
+/* ===== ORNATE TA'AWWUDH / BISMILLAH FRAME & ANIMATED AL-QURAN TITLE ===== */
+.bismillah-frame{
+  position:relative;
+  display:inline-block;
+  max-width:100%;
+  margin:0 0 22px;
+  padding:18px 28px 16px;
+  border-radius:18px;
+  border:1px solid rgba(226,194,122,.42);
+  background:radial-gradient(ellipse at 50% 0%,rgba(226,194,122,.12),rgba(7,27,20,.65) 75%);
+  box-shadow:inset 0 0 0 4px rgba(10,34,25,.85),inset 0 0 0 5px rgba(226,194,122,.22),0 14px 32px rgba(0,0,0,.35);
+}
+.bismillah-frame::before,
+.bismillah-frame::after{
+  content:"۞";
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  color:rgba(244,223,170,.72);
+  font-size:20px;
+  text-shadow:0 0 12px rgba(226,194,122,.45);
+  pointer-events:none;
+}
+.bismillah-frame::before{left:10px}
+.bismillah-frame::after{right:10px}
+.bismillah-corner{
+  position:absolute;
+  width:14px;
+  height:14px;
+  border-color:rgba(244,223,170,.75);
+  border-style:solid;
+  pointer-events:none;
+}
+.bismillah-corner.tl{top:7px;left:7px;border-width:2px 0 0 2px;border-top-left-radius:6px}
+.bismillah-corner.tr{top:7px;right:7px;border-width:2px 2px 0 0;border-top-right-radius:6px}
+.bismillah-corner.bl{bottom:7px;left:7px;border-width:0 0 2px 2px;border-bottom-left-radius:6px}
+.bismillah-corner.br{bottom:7px;right:7px;border-width:0 2px 2px 0;border-bottom-right-radius:6px}
+.taawwudh-top{
+  font-family:'Amiri','Traditional Arabic',Georgia,serif;
+  font-size:clamp(21px,2.4vw,29px);
+  line-height:1.65;
+  color:#d9f5e8;
+  margin:0 0 2px;
+  text-shadow:0 3px 14px rgba(0,0,0,.45);
+}
+.taawwudh-en{
+  font-size:12.5px;
+  color:#9fc5b6;
+  margin:0 0 10px;
+  letter-spacing:.02em;
+}
+.bismillah-frame .bismillah-top{
+  margin:0 0 4px;
+}
+.bismillah-frame .bismillah-en{
+  margin:0;
+  color:#d9c898;
+  font-style:italic;
+}
+.hero h1{
+  background:linear-gradient(110deg,#fff3c8 8%,#d9bd78 32%,#fff6d6 50%,#c8a252 72%,#fff3c8 92%) !important;
+  background-size:220% auto !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  animation:titleGoldSweep 5.5s ease-in-out infinite,titleGlow 4s ease-in-out infinite !important;
+}
+@keyframes titleGoldSweep{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes titleGlow{
+  0%,100%{filter:drop-shadow(0 6px 18px rgba(217,189,120,.22))}
+  50%{filter:drop-shadow(0 8px 28px rgba(244,223,170,.48))}
+}
+</style>
+</head>
+<body class="intro-lock">
+<div id="intro-screen" role="dialog" aria-label="Welcome to Al-Quran">
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
+  <div class="intro-aura"></div>
+  <div class="intro-ring"></div>
+  <div class="intro-ring r2"></div>
+  <div class="intro-burst"></div>
+  <div class="intro-particles" aria-hidden="true">
+    <span style="left:12%;--dur:7.5s;--del:0s"></span>
+    <span style="left:24%;--dur:9s;--del:1.2s"></span>
+    <span style="left:38%;--dur:6.8s;--del:0.5s"></span>
+    <span style="left:52%;--dur:8.4s;--del:2.1s"></span>
+    <span style="left:66%;--dur:7.2s;--del:0.9s"></span>
+    <span style="left:78%;--dur:8.8s;--del:1.8s"></span>
+    <span style="left:89%;--dur:6.5s;--del:2.6s"></span>
+  </div>
+  <div class="intro-content">
+    <p class="intro-welcome">Welcome to the Noble Quran</p>
+    <div class="intro-badge-wrap">
+      <div class="intro-halo"></div>
+      <div class="intro-badge">۞</div>
+    </div>
+    <p class="intro-ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h2 class="intro-name">Al-Quran</h2>
+    <p class="intro-tag">114 Surahs · Read &amp; Download PDFs</p>
+    <div class="intro-note">
+      <p class="intro-note-ur" lang="ur" dir="rtl">ہم نے قرآنِ مجید کو آسان اور خوبصورت انداز میں پڑھنے اور سیکھنے کے لیے یہ کاوش تیار کی ہے۔ امید ہے کہ آپ کو یہ نمونہ پسند آئے گا اور آپ اس سے بھرپور فیض یاب ہوں گے۔</p>
+      <p class="intro-note-en">We have crafted this humble effort to help you read and learn the Holy Quran in a clear, peaceful, and accessible way. We hope you enjoy it and benefit from it.</p>
+    </div>
+    <button type="button" class="intro-enter" id="enter-site">Click to Open Al-Quran →</button>
+    <p class="intro-hint">Click the button above to enter</p>
   </div>
 </div>
+<script>
+(function(){
+  var intro=document.getElementById("intro-screen");
+  var btn=document.getElementById("enter-site");
+  var canvas=document.getElementById("intro-canvas");
+  var introSeen=false;
+  try{introSeen=localStorage.getItem("alquran_intro_seen")==="1";}catch(e){}
+  var running=!introSeen;
+  var blasting=false;
+  var siteStarted=false;
+  if(introSeen&&intro){
+    intro.classList.add("hidden");
+    intro.style.display="none";
+    document.body.classList.remove("intro-lock");
+  }
 
+  if(canvas&&canvas.getContext){
+    var ctx=canvas.getContext("2d");
+    var w=0,h=0,sparks=[];
+    function resize(){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      w=window.innerWidth;
+      h=window.innerHeight;
+      canvas.width=w*dpr;
+      canvas.height=h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function makeSpark(fromCenter){
+      var angle=Math.random()*Math.PI*2;
+      var speed=fromCenter?(Math.random()*5+2.5):(Math.random()*1.1+0.4);
+      return{
+        x:fromCenter?w/2:Math.random()*w,
+        y:fromCenter?h/2:h+Math.random()*40,
+        vx:fromCenter?Math.cos(angle)*speed:(Math.random()-0.5)*0.6,
+        vy:fromCenter?Math.sin(angle)*speed:-(Math.random()*1.4+0.6),
+        r:Math.random()*2.6+1.1,
+        alpha:Math.random()*0.6+0.4,
+        gold:Math.random()>0.25
+      };
+    }
+    resize();
+    for(var i=0;i<55;i++){
+      var s=makeSpark(false);
+      s.y=Math.random()*h;
+      sparks.push(s);
+    }
+    window.addEventListener("resize",resize);
+    function tick(){
+      if(!running)return;
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<sparks.length;i++){
+        var p=sparks[i];
+        p.x+=p.vx;
+        p.y+=p.vy;
+        if(blasting){
+          p.vx*=1.04;
+          p.vy*=1.04;
+          p.alpha*=0.96;
+        }else if(p.y<-20||p.x<-20||p.x>w+20){
+          sparks[i]=makeSpark(false);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=p.gold?"rgba(245,223,159,"+p.alpha+")":"rgba(0,255,195,"+p.alpha*0.75+")";
+        ctx.shadowBlur=12;
+        ctx.shadowColor=p.gold?"#e2c27a":"#00ffc3";
+        ctx.fill();
+      }
+      ctx.shadowBlur=0;
+      requestAnimationFrame(tick);
+    }
+    if(running)requestAnimationFrame(tick);
+  }
+
+  function startSiteAnimations(){
+    if(siteStarted)return;
+    siteStarted=true;
+    document.body.classList.add("site-entered");
+
+    var allCards=document.querySelectorAll(".card");
+    allCards.forEach(function(card,idx){
+      card.classList.add("site-reveal");
+      card.addEventListener("pointermove",function(e){
+        var r=card.getBoundingClientRect();
+        card.style.setProperty("--mx",(e.clientX-r.left)+"px");
+        card.style.setProperty("--my",(e.clientY-r.top)+"px");
+      });
+      if(idx<12){
+        setTimeout(function(){
+          card.classList.add("in");
+        },520+idx*45);
+      }
+    });
+
+    if("IntersectionObserver" in window){
+      var obs=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add("in");
+            obs.unobserve(entry.target);
+          }
+        });
+      },{threshold:0.06,rootMargin:"0px 0px -20px 0px"});
+      allCards.forEach(function(c){obs.observe(c);});
+    }else{
+      allCards.forEach(function(c){c.classList.add("in");});
+    }
+
+    var searchEl=document.getElementById("search");
+    if(searchEl){
+      searchEl.addEventListener("input",function(){
+        allCards.forEach(function(c){
+          if(!c.hidden)c.classList.add("in");
+        });
+      });
+    }
+
+    // Start calm ambient constellation on main website
+    var bg=document.getElementById("site-bg-canvas");
+    if(!bg){
+      bg=document.createElement("canvas");
+      bg.id="site-bg-canvas";
+      bg.setAttribute("aria-hidden","true");
+      document.body.prepend(bg);
+    }
+    if(bg.getContext){
+      var bctx=bg.getContext("2d"),bw=0,bh=0,bnodes=[];
+      function bResize(){
+        var dpr=Math.min(window.devicePixelRatio||1,2);
+        bw=window.innerWidth;bh=window.innerHeight;
+        bg.width=bw*dpr;bg.height=bh*dpr;
+        bctx.setTransform(dpr,0,0,dpr,0,0);
+        var cnt=bw<700?22:42;
+        bnodes=[];
+        for(var i=0;i<cnt;i++){
+          bnodes.push({
+            x:Math.random()*bw,y:Math.random()*bh,
+            vx:(Math.random()-0.5)*0.28,vy:(Math.random()-0.5)*0.28,
+            r:Math.random()*1.7+0.9,gold:i%3!==0
+          });
+        }
+      }
+      function bTick(){
+        bctx.clearRect(0,0,bw,bh);
+        for(var i=0;i<bnodes.length;i++){
+          var a=bnodes[i];
+          a.x+=a.vx;a.y+=a.vy;
+          if(a.x<0||a.x>bw)a.vx*=-1;
+          if(a.y<0||a.y>bh)a.vy*=-1;
+          for(var j=i+1;j<bnodes.length;j++){
+            var b=bnodes[j];
+            var d=Math.hypot(a.x-b.x,a.y-b.y);
+            if(d<145){
+              bctx.strokeStyle="rgba(226,194,122,"+((1-d/145)*0.18)+")";
+              bctx.lineWidth=0.8;
+              bctx.beginPath();bctx.moveTo(a.x,a.y);bctx.lineTo(b.x,b.y);bctx.stroke();
+            }
+          }
+          bctx.fillStyle=a.gold?"rgba(226,194,122,0.58)":"rgba(0,255,195,0.38)";
+          bctx.beginPath();bctx.arc(a.x,a.y,a.r,0,Math.PI*2);bctx.fill();
+        }
+        requestAnimationFrame(bTick);
+      }
+      bResize();
+      window.addEventListener("resize",bResize);
+      requestAnimationFrame(bTick);
+    }
+  }
+
+  function openSite(){
+    if(!intro||intro.classList.contains("blasting"))return;
+    blasting=true;
+    try{localStorage.setItem("alquran_intro_seen","1");}catch(e){}
+    if(sparks){
+      for(var k=0;k<45;k++)sparks.push(makeSpark(true));
+    }
+    intro.classList.add("blasting");
+    setTimeout(function(){
+      intro.classList.add("hidden");
+      document.body.classList.remove("intro-lock");
+      startSiteAnimations();
+    },320);
+    setTimeout(function(){
+      running=false;
+      if(intro.classList.contains("hidden"))intro.style.display="none";
+    },1200);
+  }
+  if(btn)btn.addEventListener("click",openSite);
+  document.addEventListener("DOMContentLoaded",function(){
+    if(introSeen){
+      startSiteAnimations();
+    }
+    var reopenBtn=document.getElementById("reopen-intro");
+    if(reopenBtn&&intro){
+      reopenBtn.addEventListener("click",function(){
+        blasting=false;
+        intro.style.display="";
+        requestAnimationFrame(function(){
+          intro.classList.remove("hidden","blasting");
+        });
+        document.body.classList.add("intro-lock");
+        if(!running){
+          running=true;
+          if(typeof tick==="function") requestAnimationFrame(tick);
+        }
+      });
+    }
+  });
+})();
+</script>
+<nav class="topbar" aria-label="Primary navigation">
+  <div class="topbar-inner">
+    <a class="brand" href="#"><span class="brand-mark">۞</span><span>Al-Quran</span></a>
+    <div class="top-links">
+      <button type="button" class="nav-intro-btn" id="reopen-intro">۞ Welcome Page</button>
+      <a href="#grid">114 Surahs</a>
+      <a href="#about">About</a>
+      <a href="#guide">Reading Guide</a>
+      <a href="#makki-madani">Makki &amp; Madani</a>
+      <a href="#faq">FAQs</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-copy">
+    <div class="bismillah-frame">
+      <span class="bismillah-corner tl" aria-hidden="true"></span>
+      <span class="bismillah-corner tr" aria-hidden="true"></span>
+      <span class="bismillah-corner bl" aria-hidden="true"></span>
+      <span class="bismillah-corner br" aria-hidden="true"></span>
+      <p class="taawwudh-top" lang="ar" dir="rtl">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p>
+      <p class="taawwudh-en">(I seek refuge in Allah from the accursed Satan)</p>
+      <p class="bismillah-top" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="bismillah-en">(In the name of Allah, the Most Gracious, the Most Merciful)</p>
+    </div>
+    <h1>Al-Quran</h1>
+    <p class="subtitle">A calm, dedicated library to read and download all 114 Surahs of the Holy Quran in clear PDF editions.</p>
+    <div class="hero-ayah" aria-label="Quranic verse on learning the Quran">
+      <p class="hero-ayah-ar" lang="ar" dir="rtl">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ</p>
+      <p class="hero-ayah-ur" lang="ur" dir="rtl">اور بیشک ہم نے قرآن کو نصیحت کے لیے آسان کر دیا ہے، تو کیا کوئی نصیحت قبول کرنے والا ہے؟</p>
+      <p class="hero-ayah-en">“And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?” — <span>Surah Al-Qamar 54:17</span></p>
+    </div>
+    <div class="hero-cta">
+      <a class="hero-btn primary" href="#search">Browse All 114 Surahs</a>
+      <a class="hero-btn secondary" href="#guide">Reading Guide</a>
+    </div>
+    <div class="hero-stats">
+      <span><strong>114</strong> Surahs</span>
+      <span><strong>PDF</strong> Read &amp; Download</span>
+      <span><strong>100%</strong> Free Access</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="book-scene" aria-label="Decorative three-dimensional Quran book">
+      <div class="book-shadow"></div>
+      <div class="quran-book">
+        <div class="quran-pages"></div><div class="quran-spine"></div>
+        <div class="quran-cover"><div class="cover-decoration"><span>القرآن</span><small>الْكَرِيم</small></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="hero-divider"></div>
+
+<style>
+.book-scene{height:320px;display:flex;align-items:center;justify-content:center;perspective:1100px;position:relative;overflow:hidden}
+.quran-book{width:170px;height:225px;position:relative;transform-style:preserve-3d;transform:rotateY(-25deg) rotateX(10deg);animation:floatingBook 5s ease-in-out infinite}
+.quran-cover{position:absolute;inset:0;background:linear-gradient(135deg,#b78d42,#174b34 25%,#062419 80%,#c49b53);border:3px solid #d8bd79;border-radius:7px 13px 13px 7px;transform:translateZ(12px);display:grid;place-items:center;box-shadow:inset 0 0 0 7px #d8bd79,inset 0 0 0 10px #17432f,18px 20px 30px #0009}
+.cover-decoration{width:72%;height:78%;border:2px solid #d8bd79;outline:1px solid #d8bd79;outline-offset:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#f2d99c;font-size:30px;text-align:center;text-shadow:0 3px 8px #000}
+.cover-decoration small{font-size:19px}
+.quran-pages{position:absolute;top:5px;right:-17px;width:25px;height:215px;background:repeating-linear-gradient(90deg,#f8edce 0 2px,#cbb98e 3px 4px);transform:rotateY(90deg)}
+.quran-spine{position:absolute;left:-12px;top:0;width:24px;height:225px;background:linear-gradient(90deg,#795521,#e0bd70,#78521f);transform:rotateY(-90deg)}
+.book-shadow{position:absolute;bottom:28px;width:210px;height:24px;border-radius:50%;background:#0009;filter:blur(17px);animation:floatingShadow 5s ease-in-out infinite}
+@keyframes floatingBook{0%,100%{transform:translateY(0) rotateY(-25deg) rotateX(10deg)}50%{transform:translateY(-17px) rotateY(-10deg) rotateX(7deg)}}
+@keyframes floatingShadow{50%{transform:scale(.75);opacity:.5}}
+@media(max-width:520px){.book-scene{height:280px}}
+@media(prefers-reduced-motion:reduce){.quran-book,.book-shadow{animation:none}}
+
+/* ===== 4K PREMIUM RESPONSIVE REDESIGN ===== */
+:root{--bg:#06130f;--panel:#102b21;--panel2:#173b2d;--gold:#e2c27a;--cream:#fbf5e8;--muted:#bdcabe;--line:#42604b}
+html{scroll-behavior:smooth;background:#06130f}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% -8%,#326b4d 0%,#123b2a 28%,#071a13 62%,#030b08 100%);background-attachment:fixed;color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.01em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#d9c58a 0.6px,transparent .6px);background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+header{position:relative;isolation:isolate;padding:clamp(44px,6vw,90px) 24px 20px;border:0;background:transparent;text-align:center}
+header:after{content:"";display:block;width:min(520px,70vw);height:1px;margin:35px auto 0;background:linear-gradient(90deg,transparent,#d8bd79aa,transparent)}
+.mark{width:68px;height:68px;border-radius:22px;border:1px solid #e2c27a99;background:linear-gradient(145deg,#e4c98522,#0b2118);box-shadow:0 0 0 8px #e2c27a0d,0 16px 50px #0007,inset 0 1px 0 #fff4;color:#f0d796;font-size:32px;transform:none}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,7vw,92px);line-height:1.05;letter-spacing:.025em;background:linear-gradient(110deg,#fff0bd 10%,#d8b76c 48%,#fff0bd 85%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 8px 22px #0008)}
+.subtitle{max-width:680px;margin:18px auto 0;color:#d4dfd3;font-size:clamp(15px,1.25vw,20px);line-height:1.8}
+.book-scene{height:clamp(300px,30vw,430px);max-width:1500px;margin:0 auto;perspective:1600px;overflow:visible}
+.quran-book{width:clamp(170px,13vw,230px);height:clamp(225px,17.5vw,305px);filter:drop-shadow(0 35px 35px #0009);animation:floatingBook 6s ease-in-out infinite}
+.quran-cover{border:4px solid #e8cd88;border-radius:8px 17px 17px 8px;background:radial-gradient(ellipse at 48% 35%,#286345 0%,#0d3825 48%,#061d14 100%);box-shadow:inset 0 0 0 5px #d5b66d,inset 0 0 0 9px #16432e,inset 0 0 45px #0008,18px 20px 35px #0009}
+.cover-decoration{border:2px solid #e7cb83;outline:1px solid #e7cb83;outline-offset:7px;width:70%;height:76%;color:#ffe7a6;text-shadow:0 2px 8px #000;font-family:Georgia,serif}
+.cover-decoration span{font-size:clamp(28px,3vw,42px)}
+.quran-pages{right:-19px;width:28px;background:repeating-linear-gradient(90deg,#fff4d7 0 2px,#d9c99f 3px 4px);box-shadow:4px 2px 8px #0006}
+.quran-spine{left:-14px;width:28px;background:linear-gradient(90deg,#5c3e1b,#f0d18a 48%,#8a642d)}
+.book-shadow{bottom:22px;width:260px;height:30px;filter:blur(22px);background:#000b}
+.wrap{width:min(1760px,94vw);max-width:1760px;margin:0 auto;padding:clamp(22px,3vw,48px) 0 100px}
+.notice{border:1px solid #d8bd7955;border-radius:18px;background:linear-gradient(110deg,#d8bd7915,#ffffff05);color:#f5e5b9;padding:17px 22px;font-size:14px;box-shadow:0 12px 35px #0003;backdrop-filter:blur(12px)}
+.tools{position:sticky;top:12px;z-index:5;margin:0 0 26px;padding:14px;border:1px solid #d8bd793d;border-radius:18px;background:#071a14d9;backdrop-filter:blur(18px);box-shadow:0 14px 40px #0005}
+input{width:min(100%,620px);min-height:54px;padding:15px 20px;border:1px solid #6e8a70;border-radius:14px;background:#0b241a;color:#fff8e9;font-size:16px;box-shadow:inset 0 1px 4px #0006;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:#e2c27a;box-shadow:0 0 0 4px #e2c27a22;outline:none}
+.count{font-size:14px;color:#e4d4a8;padding:0 10px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(14px,1.2vw,22px);perspective:1600px}
+.card{position:relative;min-height:142px;padding:22px;border:1px solid #c6a96555;border-radius:20px;background:linear-gradient(145deg,#194631eF 0%,#0c281c 60%,#081c14 100%);box-shadow:0 14px 28px #0005,inset 0 1px 0 #ffffff17;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff0c,transparent 42%);opacity:.8}
+.card:hover{transform:translateY(-8px) rotateX(2deg);border-color:#e6c879;box-shadow:0 25px 50px #0008,0 0 26px #d8bd791c}
+.num{flex:0 0 50px;width:50px;height:50px;border:1px solid #d8bd79a6;border-radius:15px;background:linear-gradient(145deg,#e4c77d20,#0002);color:#f2d99c;font-size:15px;box-shadow:0 5px 15px #0004;transform:none}
+.info{position:relative;z-index:1}.name{font-size:clamp(17px,1vw,20px);font-weight:700;letter-spacing:.01em;color:#fff8e9}.meaning{font-size:13px;color:#c4d1c4;margin-top:5px}
+.actions{gap:9px;margin-top:16px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border-radius:10px;border:1px solid #d8bd7955;background:#ffffff0a;color:#f7edda;font-size:12px;font-weight:650;letter-spacing:.02em;transition:transform .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-2px);background:#ffffff18;border-color:#e2c27a}.btn.primary{background:linear-gradient(135deg,#f1d99b,#c49b50);border-color:#f5dfa5;color:#152519;box-shadow:0 5px 15px #0003}.btn.primary:hover{background:linear-gradient(135deg,#ffebba,#d8b46a)}
+.empty{padding:50px 20px;color:#d4dfd3}
+footer{padding:35px 20px 45px;border-top:1px solid #d8bd7940;background:#020b08aa;color:#bdcabe;font-size:13px;line-height:1.9}
+@media(min-width:1800px){.wrap{width:min(1900px,92vw)}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{min-height:155px;padding:25px}.name{font-size:21px}.subtitle{font-size:20px}}
+@media(min-width:2600px){.wrap{width:min(2200px,90vw)}.grid{gap:24px}.card{min-height:170px;padding:30px}.num{width:58px;height:58px;flex-basis:58px;font-size:17px}.btn{font-size:14px;min-height:42px;padding:10px 16px}}
+@media(max-width:700px){header{padding-top:38px}.book-scene{height:285px}.wrap{width:92vw}.tools{position:static;align-items:stretch}.tools input{width:100%}.card{padding:17px;min-height:130px}.grid{grid-template-columns:1fr 1fr;gap:11px}.num{flex-basis:42px;width:42px;height:42px}.actions{gap:6px}.btn{padding:7px 9px;font-size:11px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.card{min-height:125px}}
+
+
+/* Keep the 3D Quran book still: no floating or vibration */
+.quran-book,.book-shadow{animation:none!important}
+/* Added learning sections */
+.learn-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 34px;max-width:1100px}
+.learn-nav a{color:#f0d99e;text-decoration:none;border:1px solid #b99b5d66;background:#102b21;padding:10px 15px;border-radius:999px;font-size:14px}
+.learn-section{max-width:1100px;margin:34px auto;padding:clamp(20px,4vw,38px);border:1px solid #b99b5d55;border-radius:22px;background:linear-gradient(145deg,#102b21ee,#071a13ee);box-shadow:0 15px 38px #0004;scroll-margin-top:24px}
+.learn-section h2{color:#e2c27a;margin:0 0 14px;font-size:clamp(22px,3vw,30px)}
+.learn-section h3{color:#f0d99e;margin:20px 0 7px;font-size:18px}
+.learn-section p,.learn-section li{color:#e3eadf;line-height:1.8;font-size:15px}
+.learn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.learn-card{padding:18px;border:1px solid #b99b5d44;border-radius:15px;background:#ffffff08}
+.learn-card h3{margin-top:0}
+.learn-section details{border-top:1px solid #b99b5d44;padding:14px 0;color:#e3eadf}
+.learn-section summary{cursor:pointer;color:#f0d99e;font-weight:650}
+.learn-section details p{margin-bottom:0}
+@media(max-width:650px){.learn-grid{grid-template-columns:1fr}.learn-section{margin:24px auto}}
+
+
+/* ===== PROFESSIONAL HERO & TOPBAR ===== */
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(4,17,12,.82);border-bottom:1px solid rgba(226,194,122,.22)}
+.topbar-inner{width:min(1320px,92vw);margin:0 auto;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#f5e5b9;font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:600;letter-spacing:.03em}
+.brand-mark{width:36px;height:36px;border-radius:10px;border:1px solid rgba(226,194,122,.65);background:linear-gradient(145deg,rgba(226,194,122,.2),rgba(7,27,20,.9));display:grid;place-items:center;color:#f2d99c;font-size:18px}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-links a{color:#d4dfd3;text-decoration:none;font-size:13px;font-weight:550;padding:7px 13px;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.top-links a:hover{color:#f5e5b9;border-color:rgba(226,194,122,.35);background:rgba(226,194,122,.08)}
+
+.hero{width:min(1320px,92vw);margin:0 auto;padding:clamp(34px,5vw,64px) 0 clamp(24px,3.5vw,42px);display:grid;grid-template-columns:1.25fr .85fr;align-items:center;gap:clamp(28px,4vw,56px);text-align:left;border:0}
+.hero:after{display:none}
+.bismillah-top{font-family:'Amiri','Traditional Arabic',Georgia,serif;font-size:clamp(24px,3vw,36px);line-height:1.6;color:#f4dfaa;margin:0 0 6px;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.bismillah-en{font-size:13px;color:#b9c8bd;letter-spacing:.04em;margin:0 0 20px}
+.hero h1{font-size:clamp(42px,5.6vw,74px);margin:0;text-align:left}
+.hero .subtitle{margin:16px 0 0;max-width:560px;text-align:left;font-size:clamp(15px,1.15vw,18px)}
+.hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 22px;border-radius:12px;font-size:14px;font-weight:650;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.hero-btn.primary{background:linear-gradient(135deg,#f1d99b,#c49b50);color:#142419;border:1px solid #f5dfa5;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.hero-btn.primary:hover{transform:translateY(-2px);background:linear-gradient(135deg,#ffebba,#d8b46a)}
+.hero-btn.secondary{background:rgba(255,255,255,.06);color:#f5e5b9;border:1px solid rgba(226,194,122,.45)}
+.hero-btn.secondary:hover{transform:translateY(-2px);background:rgba(226,194,122,.12);border-color:#e2c27a}
+.hero-stats{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid rgba(226,194,122,.2);color:#cdd8cd;font-size:13px}
+.hero-stats span{display:inline-flex;align-items:center;gap:7px}
+.hero-stats strong{color:#f2d99c;font-weight:650}
+
+.hero-visual{display:flex;align-items:center;justify-content:center;padding:24px;border-radius:26px;border:1px solid rgba(226,194,122,.24);background:radial-gradient(circle at 50% 45%,rgba(32,93,67,.48),rgba(6,22,16,.75));box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero-visual .book-scene{height:290px;width:100%}
+.hero-visual .quran-book{width:170px;height:228px}
+.hero-divider{width:min(1320px,92vw);height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(226,194,122,.45),transparent)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:28px}
+  .hero h1,.hero .subtitle{text-align:center;margin-left:auto;margin-right:auto}
+  .hero-cta,.hero-stats{justify-content:center}
+  .hero-visual{max-width:360px;width:100%;margin:0 auto}
+}
+@media(max-width:560px){
+  .top-links{display:none}
+  .hero-visual .book-scene{height:240px}
+  .hero-visual .quran-book{width:145px;height:195px}
+}
+
+
+</style>
 
 <main class="wrap">
-<section class="lux-intro"><div class="eyebrow"><span></span> A QUIET SPACE FOR RECITATION & REFLECTION</div><h2>Reconnect with the<br><em>Words of Allah.</em></h2><p class="intro-copy">Explore all 114 Surahs in one carefully organised library. Find a chapter, open its PDF, and continue your reading at your own pace.</p><div class="intro-actions"><a class="gold-action" href="#library">Explore the Surah library <span>→</span></a><a class="text-action" href="#guide">A simple reading guide</a></div><div class="stat-ribbon"><div><strong>114</strong><span>Surahs</span></div><i></i><div><strong>30</strong><span>Juz</span></div><i></i><div><strong>1</strong><span>Quran</span></div></div></section>
-<section class="library-heading" id="library"><div><div class="eyebrow">THE COMPLETE INDEX</div><h2>Explore the Surahs</h2><p>Search by name, meaning, or chapter number.</p></div><div class="library-seal">114 <small>CHAPTERS</small></div></section>
 <div class="notice">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — Select any Surah below to read or download its PDF.</div>
-<div class="tools"><input id="search" type="search" placeholder="Search by Surah name or number…" aria-label="Search Surahs"><span class="count" id="count" aria-live="polite">114 Surahs</span></div>
+<div class="tools"><input id="search" type="search" placeholder="Search by Surah name or number…" aria-label="Search Surahs"><span class="count" id="count">114 Surahs</span></div>
 <div class="grid" id="grid">
-<article class="card" data-search="001 al-fatihah the opening"><div class="num">001</div><div class="info"><div class="name">Al-Fatihah</div><div class="meaning">The Opening</div><div class="actions"><a class="btn primary" href="pdf/001-al-fatihah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/001-al-fatihah.pdf" download>Download</a></div></div></article><article class="card" data-search="002 al-baqarah the cow"><div class="num">002</div><div class="info"><div class="name">Al-Baqarah</div><div class="meaning">The Cow</div><div class="actions"><a class="btn primary" href="pdf/002-al-baqarah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/002-al-baqarah.pdf" download>Download</a></div></div></article><article class="card" data-search="003 aal-imran family of imran"><div class="num">003</div><div class="info"><div class="name">Aal-Imran</div><div class="meaning">Family of Imran</div><div class="actions"><a class="btn primary" href="pdf/003-aal-imran.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/003-aal-imran.pdf" download>Download</a></div></div></article><article class="card" data-search="004 an-nisa the women"><div class="num">004</div><div class="info"><div class="name">An-Nisa</div><div class="meaning">The Women</div><div class="actions"><a class="btn primary" href="pdf/004-an-nisa.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/004-an-nisa.pdf" download>Download</a></div></div></article><article class="card" data-search="005 al-maidah the table spread"><div class="num">005</div><div class="info"><div class="name">Al-Maidah</div><div class="meaning">The Table Spread</div><div class="actions"><a class="btn primary" href="pdf/005-al-maidah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/005-al-maidah.pdf" download>Download</a></div></div></article><article class="card" data-search="006 al-anam the cattle"><div class="num">006</div><div class="info"><div class="name">Al-Anam</div><div class="meaning">The Cattle</div><div class="actions"><a class="btn primary" href="pdf/006-al-anam.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/006-al-anam.pdf" download>Download</a></div></div></article><article class="card" data-search="007 al-araf the heights"><div class="num">007</div><div class="info"><div class="name">Al-Araf</div><div class="meaning">The Heights</div><div class="actions"><a class="btn primary" href="pdf/007-al-araf.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/007-al-araf.pdf" download>Download</a></div></div></article><article class="card" data-search="008 al-anfal the spoils of war"><div class="num">008</div><div class="info"><div class="name">Al-Anfal</div><div class="meaning">The Spoils of War</div><div class="actions"><a class="btn primary" href="pdf/008-al-anfal.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/008-al-anfal.pdf" download>Download</a></div></div></article><article class="card" data-search="009 at-tawbah the repentance"><div class="num">009</div><div class="info"><div class="name">At-Tawbah</div><div class="meaning">The Repentance</div><div class="actions"><a class="btn primary" href="pdf/009-at-tawbah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/009-at-tawbah.pdf" download>Download</a></div></div></article><article class="card" data-search="010 yunus jonah"><div class="num">010</div><div class="info"><div class="name">Yunus</div><div class="meaning">Jonah</div><div class="actions"><a class="btn primary" href="pdf/010-yunus.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/010-yunus.pdf" download>Download</a></div></div></article><article class="card" data-search="011 hud hud"><div class="num">011</div><div class="info"><div class="name">Hud</div><div class="meaning">Hud</div><div class="actions"><a class="btn primary" href="pdf/011-hud.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/011-hud.pdf" download>Download</a></div></div></article><article class="card" data-search="012 yusuf joseph"><div class="num">012</div><div class="info"><div class="name">Yusuf</div><div class="meaning">Joseph</div><div class="actions"><a class="btn primary" href="pdf/012-yusuf.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/012-yusuf.pdf" download>Download</a></div></div></article><article class="card" data-search="013 ar-rad the thunder"><div class="num">013</div><div class="info"><div class="name">Ar-Rad</div><div class="meaning">The Thunder</div><div class="actions"><a class="btn primary" href="pdf/013-ar-rad.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/013-ar-rad.pdf" download>Download</a></div></div></article><article class="card" data-search="014 ibrahim abraham"><div class="num">014</div><div class="info"><div class="name">Ibrahim</div><div class="meaning">Abraham</div><div class="actions"><a class="btn primary" href="pdf/014-ibrahim.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/014-ibrahim.pdf" download>Download</a></div></div></article><article class="card" data-search="015 al-hijr the rocky tract"><div class="num">015</div><div class="info"><div class="name">Al-Hijr</div><div class="meaning">The Rocky Tract</div><div class="actions"><a class="btn primary" href="pdf/015-al-hijr.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/015-al-hijr.pdf" download>Download</a></div></div></article><article class="card" data-search="016 an-nahl the bee"><div class="num">016</div><div class="info"><div class="name">An-Nahl</div><div class="meaning">The Bee</div><div class="actions"><a class="btn primary" href="pdf/016-an-nahl.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/016-an-nahl.pdf" download>Download</a></div></div></article><article class="card" data-search="017 al-isra the night journey"><div class="num">017</div><div class="info"><div class="name">Al-Isra</div><div class="meaning">The Night Journey</div><div class="actions"><a class="btn primary" href="pdf/017-al-isra.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/017-al-isra.pdf" download>Download</a></div></div></article><article class="card" data-search="018 al-kahf the cave"><div class="num">018</div><div class="info"><div class="name">Al-Kahf</div><div class="meaning">The Cave</div><div class="actions"><a class="btn primary" href="pdf/018-al-kahf.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/018-al-kahf.pdf" download>Download</a></div></div></article><article class="card" data-search="019 maryam mary"><div class="num">019</div><div class="info"><div class="name">Maryam</div><div class="meaning">Mary</div><div class="actions"><a class="btn primary" href="pdf/019-maryam.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/019-maryam.pdf" download>Download</a></div></div></article><article class="card" data-search="020 ta-ha ta-ha"><div class="num">020</div><div class="info"><div class="name">Ta-Ha</div><div class="meaning">Ta-Ha</div><div class="actions"><a class="btn primary" href="pdf/020-ta-ha.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/020-ta-ha.pdf" download>Download</a></div></div></article><article class="card" data-search="021 al-anbiya the prophets"><div class="num">021</div><div class="info"><div class="name">Al-Anbiya</div><div class="meaning">The Prophets</div><div class="actions"><a class="btn primary" href="pdf/021-al-anbiya.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/021-al-anbiya.pdf" download>Download</a></div></div></article><article class="card" data-search="022 al-hajj the pilgrimage"><div class="num">022</div><div class="info"><div class="name">Al-Hajj</div><div class="meaning">The Pilgrimage</div><div class="actions"><a class="btn primary" href="pdf/022-al-hajj.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/022-al-hajj.pdf" download>Download</a></div></div></article><article class="card" data-search="023 al-muminun the believers"><div class="num">023</div><div class="info"><div class="name">Al-Muminun</div><div class="meaning">The Believers</div><div class="actions"><a class="btn primary" href="pdf/023-al-muminun.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/023-al-muminun.pdf" download>Download</a></div></div></article><article class="card" data-search="024 an-nur the light"><div class="num">024</div><div class="info"><div class="name">An-Nur</div><div class="meaning">The Light</div><div class="actions"><a class="btn primary" href="pdf/024-an-nur.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/024-an-nur.pdf" download>Download</a></div></div></article><article class="card" data-search="025 al-furqan the criterion"><div class="num">025</div><div class="info"><div class="name">Al-Furqan</div><div class="meaning">The Criterion</div><div class="actions"><a class="btn primary" href="pdf/025-al-furqan.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/025-al-furqan.pdf" download>Download</a></div></div></article><article class="card" data-search="026 ash-shuara the poets"><div class="num">026</div><div class="info"><div class="name">Ash-Shuara</div><div class="meaning">The Poets</div><div class="actions"><a class="btn primary" href="pdf/026-ash-shuara.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/026-ash-shuara.pdf" download>Download</a></div></div></article><article class="card" data-search="027 an-naml the ant"><div class="num">027</div><div class="info"><div class="name">An-Naml</div><div class="meaning">The Ant</div><div class="actions"><a class="btn primary" href="pdf/027-an-naml.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/027-an-naml.pdf" download>Download</a></div></div></article><article class="card" data-search="028 al-qasas the stories"><div class="num">028</div><div class="info"><div class="name">Al-Qasas</div><div class="meaning">The Stories</div><div class="actions"><a class="btn primary" href="pdf/028-al-qasas.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/028-al-qasas.pdf" download>Download</a></div></div></article><article class="card" data-search="029 al-ankabut the spider"><div class="num">029</div><div class="info"><div class="name">Al-Ankabut</div><div class="meaning">The Spider</div><div class="actions"><a class="btn primary" href="pdf/029-al-ankabut.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/029-al-ankabut.pdf" download>Download</a></div></div></article><article class="card" data-search="030 ar-rum the romans"><div class="num">030</div><div class="info"><div class="name">Ar-Rum</div><div class="meaning">The Romans</div><div class="actions"><a class="btn primary" href="pdf/030-ar-rum.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/030-ar-rum.pdf" download>Download</a></div></div></article><article class="card" data-search="031 luqman luqman"><div class="num">031</div><div class="info"><div class="name">Luqman</div><div class="meaning">Luqman</div><div class="actions"><a class="btn primary" href="pdf/031-luqman.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/031-luqman.pdf" download>Download</a></div></div></article><article class="card" data-search="032 as-sajdah the prostration"><div class="num">032</div><div class="info"><div class="name">As-Sajdah</div><div class="meaning">The Prostration</div><div class="actions"><a class="btn primary" href="pdf/032-as-sajdah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/032-as-sajdah.pdf" download>Download</a></div></div></article><article class="card" data-search="033 al-ahzab the confederates"><div class="num">033</div><div class="info"><div class="name">Al-Ahzab</div><div class="meaning">The Confederates</div><div class="actions"><a class="btn primary" href="pdf/033-al-ahzab.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/033-al-ahzab.pdf" download>Download</a></div></div></article><article class="card" data-search="034 saba sheba"><div class="num">034</div><div class="info"><div class="name">Saba</div><div class="meaning">Sheba</div><div class="actions"><a class="btn primary" href="pdf/034-saba.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/034-saba.pdf" download>Download</a></div></div></article><article class="card" data-search="035 fatir the originator"><div class="num">035</div><div class="info"><div class="name">Fatir</div><div class="meaning">The Originator</div><div class="actions"><a class="btn primary" href="pdf/035-fatir.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/035-fatir.pdf" download>Download</a></div></div></article><article class="card" data-search="036 ya-sin ya-sin"><div class="num">036</div><div class="info"><div class="name">Ya-Sin</div><div class="meaning">Ya-Sin</div><div class="actions"><a class="btn primary" href="pdf/036-ya-sin.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/036-ya-sin.pdf" download>Download</a></div></div></article><article class="card" data-search="037 as-saffat those who set the ranks"><div class="num">037</div><div class="info"><div class="name">As-Saffat</div><div class="meaning">Those Who Set the Ranks</div><div class="actions"><a class="btn primary" href="pdf/037-as-saffat.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/037-as-saffat.pdf" download>Download</a></div></div></article><article class="card" data-search="038 sad sad"><div class="num">038</div><div class="info"><div class="name">Sad</div><div class="meaning">Sad</div><div class="actions"><a class="btn primary" href="pdf/038-sad.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/038-sad.pdf" download>Download</a></div></div></article><article class="card" data-search="039 az-zumar the groups"><div class="num">039</div><div class="info"><div class="name">Az-Zumar</div><div class="meaning">The Groups</div><div class="actions"><a class="btn primary" href="pdf/039-az-zumar.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/039-az-zumar.pdf" download>Download</a></div></div></article><article class="card" data-search="040 ghafir the forgiver"><div class="num">040</div><div class="info"><div class="name">Ghafir</div><div class="meaning">The Forgiver</div><div class="actions"><a class="btn primary" href="pdf/040-ghafir.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/040-ghafir.pdf" download>Download</a></div></div></article><article class="card" data-search="041 fussilat explained in detail"><div class="num">041</div><div class="info"><div class="name">Fussilat</div><div class="meaning">Explained in Detail</div><div class="actions"><a class="btn primary" href="pdf/041-fussilat.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/041-fussilat.pdf" download>Download</a></div></div></article><article class="card" data-search="042 ash-shura the consultation"><div class="num">042</div><div class="info"><div class="name">Ash-Shura</div><div class="meaning">The Consultation</div><div class="actions"><a class="btn primary" href="pdf/042-ash-shura.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/042-ash-shura.pdf" download>Download</a></div></div></article><article class="card" data-search="043 az-zukhruf the ornaments of gold"><div class="num">043</div><div class="info"><div class="name">Az-Zukhruf</div><div class="meaning">The Ornaments of Gold</div><div class="actions"><a class="btn primary" href="pdf/043-az-zukhruf.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/043-az-zukhruf.pdf" download>Download</a></div></div></article><article class="card" data-search="044 ad-dukhan the smoke"><div class="num">044</div><div class="info"><div class="name">Ad-Dukhan</div><div class="meaning">The Smoke</div><div class="actions"><a class="btn primary" href="pdf/044-ad-dukhan.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/044-ad-dukhan.pdf" download>Download</a></div></div></article><article class="card" data-search="045 al-jathiyah the crouching"><div class="num">045</div><div class="info"><div class="name">Al-Jathiyah</div><div class="meaning">The Crouching</div><div class="actions"><a class="btn primary" href="pdf/045-al-jathiyah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/045-al-jathiyah.pdf" download>Download</a></div></div></article><article class="card" data-search="046 al-ahqaf the wind-curved sandhills"><div class="num">046</div><div class="info"><div class="name">Al-Ahqaf</div><div class="meaning">The Wind-Curved Sandhills</div><div class="actions"><a class="btn primary" href="pdf/046-al-ahqaf.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/046-al-ahqaf.pdf" download>Download</a></div></div></article><article class="card" data-search="047 muhammad muhammad"><div class="num">047</div><div class="info"><div class="name">Muhammad</div><div class="meaning">Muhammad</div><div class="actions"><a class="btn primary" href="pdf/047-muhammad.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/047-muhammad.pdf" download>Download</a></div></div></article><article class="card" data-search="048 al-fath the victory"><div class="num">048</div><div class="info"><div class="name">Al-Fath</div><div class="meaning">The Victory</div><div class="actions"><a class="btn primary" href="pdf/048-al-fath.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/048-al-fath.pdf" download>Download</a></div></div></article><article class="card" data-search="049 al-hujurat the rooms"><div class="num">049</div><div class="info"><div class="name">Al-Hujurat</div><div class="meaning">The Rooms</div><div class="actions"><a class="btn primary" href="pdf/049-al-hujurat.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/049-al-hujurat.pdf" download>Download</a></div></div></article><article class="card" data-search="050 qaf qaf"><div class="num">050</div><div class="info"><div class="name">Qaf</div><div class="meaning">Qaf</div><div class="actions"><a class="btn primary" href="pdf/050-qaf.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/050-qaf.pdf" download>Download</a></div></div></article><article class="card" data-search="051 adh-dhariyat the winnowing winds"><div class="num">051</div><div class="info"><div class="name">Adh-Dhariyat</div><div class="meaning">The Winnowing Winds</div><div class="actions"><a class="btn primary" href="pdf/051-adh-dhariyat.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/051-adh-dhariyat.pdf" download>Download</a></div></div></article><article class="card" data-search="052 at-tur the mount"><div class="num">052</div><div class="info"><div class="name">At-Tur</div><div class="meaning">The Mount</div><div class="actions"><a class="btn primary" href="pdf/052-at-tur.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/052-at-tur.pdf" download>Download</a></div></div></article><article class="card" data-search="053 an-najm the star"><div class="num">053</div><div class="info"><div class="name">An-Najm</div><div class="meaning">The Star</div><div class="actions"><a class="btn primary" href="pdf/053-an-najm.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/053-an-najm.pdf" download>Download</a></div></div></article><article class="card" data-search="054 al-qamar the moon"><div class="num">054</div><div class="info"><div class="name">Al-Qamar</div><div class="meaning">The Moon</div><div class="actions"><a class="btn primary" href="pdf/054-al-qamar.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/054-al-qamar.pdf" download>Download</a></div></div></article><article class="card" data-search="055 ar-rahman the beneficent"><div class="num">055</div><div class="info"><div class="name">Ar-Rahman</div><div class="meaning">The Beneficent</div><div class="actions"><a class="btn primary" href="pdf/055-ar-rahman.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/055-ar-rahman.pdf" download>Download</a></div></div></article><article class="card" data-search="056 al-waqiah the inevitable"><div class="num">056</div><div class="info"><div class="name">Al-Waqiah</div><div class="meaning">The Inevitable</div><div class="actions"><a class="btn primary" href="pdf/056-al-waqiah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/056-al-waqiah.pdf" download>Download</a></div></div></article><article class="card" data-search="057 al-hadid the iron"><div class="num">057</div><div class="info"><div class="name">Al-Hadid</div><div class="meaning">The Iron</div><div class="actions"><a class="btn primary" href="pdf/057-al-hadid.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/057-al-hadid.pdf" download>Download</a></div></div></article><article class="card" data-search="058 al-mujadilah the pleading woman"><div class="num">058</div><div class="info"><div class="name">Al-Mujadilah</div><div class="meaning">The Pleading Woman</div><div class="actions"><a class="btn primary" href="pdf/058-al-mujadilah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/058-al-mujadilah.pdf" download>Download</a></div></div></article><article class="card" data-search="059 al-hashr the exile"><div class="num">059</div><div class="info"><div class="name">Al-Hashr</div><div class="meaning">The Exile</div><div class="actions"><a class="btn primary" href="pdf/059-al-hashr.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/059-al-hashr.pdf" download>Download</a></div></div></article><article class="card" data-search="060 al-mumtahanah she that is to be examined"><div class="num">060</div><div class="info"><div class="name">Al-Mumtahanah</div><div class="meaning">She That Is to Be Examined</div><div class="actions"><a class="btn primary" href="pdf/060-al-mumtahanah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/060-al-mumtahanah.pdf" download>Download</a></div></div></article><article class="card" data-search="061 as-saff the ranks"><div class="num">061</div><div class="info"><div class="name">As-Saff</div><div class="meaning">The Ranks</div><div class="actions"><a class="btn primary" href="pdf/061-as-saff.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/061-as-saff.pdf" download>Download</a></div></div></article><article class="card" data-search="062 al-jumuah friday"><div class="num">062</div><div class="info"><div class="name">Al-Jumuah</div><div class="meaning">Friday</div><div class="actions"><a class="btn primary" href="pdf/062-al-jumuah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/062-al-jumuah.pdf" download>Download</a></div></div></article><article class="card" data-search="063 al-munafiqun the hypocrites"><div class="num">063</div><div class="info"><div class="name">Al-Munafiqun</div><div class="meaning">The Hypocrites</div><div class="actions"><a class="btn primary" href="pdf/063-al-munafiqun.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/063-al-munafiqun.pdf" download>Download</a></div></div></article><article class="card" data-search="064 at-taghabun the mutual disillusion"><div class="num">064</div><div class="info"><div class="name">At-Taghabun</div><div class="meaning">The Mutual Disillusion</div><div class="actions"><a class="btn primary" href="pdf/064-at-taghabun.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/064-at-taghabun.pdf" download>Download</a></div></div></article><article class="card" data-search="065 at-talaq the divorce"><div class="num">065</div><div class="info"><div class="name">At-Talaq</div><div class="meaning">The Divorce</div><div class="actions"><a class="btn primary" href="pdf/065-at-talaq.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/065-at-talaq.pdf" download>Download</a></div></div></article><article class="card" data-search="066 at-tahrim the prohibition"><div class="num">066</div><div class="info"><div class="name">At-Tahrim</div><div class="meaning">The Prohibition</div><div class="actions"><a class="btn primary" href="pdf/066-at-tahrim.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/066-at-tahrim.pdf" download>Download</a></div></div></article><article class="card" data-search="067 al-mulk the sovereignty"><div class="num">067</div><div class="info"><div class="name">Al-Mulk</div><div class="meaning">The Sovereignty</div><div class="actions"><a class="btn primary" href="pdf/067-al-mulk.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/067-al-mulk.pdf" download>Download</a></div></div></article><article class="card" data-search="068 al-qalam the pen"><div class="num">068</div><div class="info"><div class="name">Al-Qalam</div><div class="meaning">The Pen</div><div class="actions"><a class="btn primary" href="pdf/068-al-qalam.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/068-al-qalam.pdf" download>Download</a></div></div></article><article class="card" data-search="069 al-haqqah the reality"><div class="num">069</div><div class="info"><div class="name">Al-Haqqah</div><div class="meaning">The Reality</div><div class="actions"><a class="btn primary" href="pdf/069-al-haqqah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/069-al-haqqah.pdf" download>Download</a></div></div></article><article class="card" data-search="070 al-maarij the ascending stairways"><div class="num">070</div><div class="info"><div class="name">Al-Maarij</div><div class="meaning">The Ascending Stairways</div><div class="actions"><a class="btn primary" href="pdf/070-al-maarij.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/070-al-maarij.pdf" download>Download</a></div></div></article><article class="card" data-search="071 nuh noah"><div class="num">071</div><div class="info"><div class="name">Nuh</div><div class="meaning">Noah</div><div class="actions"><a class="btn primary" href="pdf/071-nuh.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/071-nuh.pdf" download>Download</a></div></div></article><article class="card" data-search="072 al-jinn the jinn"><div class="num">072</div><div class="info"><div class="name">Al-Jinn</div><div class="meaning">The Jinn</div><div class="actions"><a class="btn primary" href="pdf/072-al-jinn.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/072-al-jinn.pdf" download>Download</a></div></div></article><article class="card" data-search="073 al-muzzammil the enshrouded one"><div class="num">073</div><div class="info"><div class="name">Al-Muzzammil</div><div class="meaning">The Enshrouded One</div><div class="actions"><a class="btn primary" href="pdf/073-al-muzzammil.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/073-al-muzzammil.pdf" download>Download</a></div></div></article><article class="card" data-search="074 al-muddaththir the cloaked one"><div class="num">074</div><div class="info"><div class="name">Al-Muddaththir</div><div class="meaning">The Cloaked One</div><div class="actions"><a class="btn primary" href="pdf/074-al-muddaththir.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/074-al-muddaththir.pdf" download>Download</a></div></div></article><article class="card" data-search="075 al-qiyamah the resurrection"><div class="num">075</div><div class="info"><div class="name">Al-Qiyamah</div><div class="meaning">The Resurrection</div><div class="actions"><a class="btn primary" href="pdf/075-al-qiyamah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/075-al-qiyamah.pdf" download>Download</a></div></div></article><article class="card" data-search="076 al-insan the human"><div class="num">076</div><div class="info"><div class="name">Al-Insan</div><div class="meaning">The Human</div><div class="actions"><a class="btn primary" href="pdf/076-al-insan.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/076-al-insan.pdf" download>Download</a></div></div></article><article class="card" data-search="077 al-mursalat the emissaries"><div class="num">077</div><div class="info"><div class="name">Al-Mursalat</div><div class="meaning">The Emissaries</div><div class="actions"><a class="btn primary" href="pdf/077-al-mursalat.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/077-al-mursalat.pdf" download>Download</a></div></div></article><article class="card" data-search="078 an-naba the great news"><div class="num">078</div><div class="info"><div class="name">An-Naba</div><div class="meaning">The Great News</div><div class="actions"><a class="btn primary" href="pdf/078-an-naba.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/078-an-naba.pdf" download>Download</a></div></div></article><article class="card" data-search="079 an-naziat those who drag forth"><div class="num">079</div><div class="info"><div class="name">An-Naziat</div><div class="meaning">Those Who Drag Forth</div><div class="actions"><a class="btn primary" href="pdf/079-an-naziat.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/079-an-naziat.pdf" download>Download</a></div></div></article><article class="card" data-search="080 abasa he frowned"><div class="num">080</div><div class="info"><div class="name">Abasa</div><div class="meaning">He Frowned</div><div class="actions"><a class="btn primary" href="pdf/080-abasa.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/080-abasa.pdf" download>Download</a></div></div></article><article class="card" data-search="081 at-takwir the overthrowing"><div class="num">081</div><div class="info"><div class="name">At-Takwir</div><div class="meaning">The Overthrowing</div><div class="actions"><a class="btn primary" href="pdf/081-at-takwir.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/081-at-takwir.pdf" download>Download</a></div></div></article><article class="card" data-search="082 al-infitar the cleaving"><div class="num">082</div><div class="info"><div class="name">Al-Infitar</div><div class="meaning">The Cleaving</div><div class="actions"><a class="btn primary" href="pdf/082-al-infitar.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/082-al-infitar.pdf" download>Download</a></div></div></article><article class="card" data-search="083 al-mutaffifin the defrauding"><div class="num">083</div><div class="info"><div class="name">Al-Mutaffifin</div><div class="meaning">The Defrauding</div><div class="actions"><a class="btn primary" href="pdf/083-al-mutaffifin.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/083-al-mutaffifin.pdf" download>Download</a></div></div></article><article class="card" data-search="084 al-inshiqaq the splitting open"><div class="num">084</div><div class="info"><div class="name">Al-Inshiqaq</div><div class="meaning">The Splitting Open</div><div class="actions"><a class="btn primary" href="pdf/084-al-inshiqaq.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/084-al-inshiqaq.pdf" download>Download</a></div></div></article><article class="card" data-search="085 al-buruj the mansions of the stars"><div class="num">085</div><div class="info"><div class="name">Al-Buruj</div><div class="meaning">The Mansions of the Stars</div><div class="actions"><a class="btn primary" href="pdf/085-al-buruj.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/085-al-buruj.pdf" download>Download</a></div></div></article><article class="card" data-search="086 at-tariq the morning star"><div class="num">086</div><div class="info"><div class="name">At-Tariq</div><div class="meaning">The Morning Star</div><div class="actions"><a class="btn primary" href="pdf/086-at-tariq.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/086-at-tariq.pdf" download>Download</a></div></div></article><article class="card" data-search="087 al-ala the most high"><div class="num">087</div><div class="info"><div class="name">Al-Ala</div><div class="meaning">The Most High</div><div class="actions"><a class="btn primary" href="pdf/087-al-ala.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/087-al-ala.pdf" download>Download</a></div></div></article><article class="card" data-search="088 al-ghashiyah the overwhelming"><div class="num">088</div><div class="info"><div class="name">Al-Ghashiyah</div><div class="meaning">The Overwhelming</div><div class="actions"><a class="btn primary" href="pdf/088-al-ghashiyah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/088-al-ghashiyah.pdf" download>Download</a></div></div></article><article class="card" data-search="089 al-fajr the dawn"><div class="num">089</div><div class="info"><div class="name">Al-Fajr</div><div class="meaning">The Dawn</div><div class="actions"><a class="btn primary" href="pdf/089-al-fajr.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/089-al-fajr.pdf" download>Download</a></div></div></article><article class="card" data-search="090 al-balad the city"><div class="num">090</div><div class="info"><div class="name">Al-Balad</div><div class="meaning">The City</div><div class="actions"><a class="btn primary" href="pdf/090-al-balad.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/090-al-balad.pdf" download>Download</a></div></div></article><article class="card" data-search="091 ash-shams the sun"><div class="num">091</div><div class="info"><div class="name">Ash-Shams</div><div class="meaning">The Sun</div><div class="actions"><a class="btn primary" href="pdf/091-ash-shams.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/091-ash-shams.pdf" download>Download</a></div></div></article><article class="card" data-search="092 al-layl the night"><div class="num">092</div><div class="info"><div class="name">Al-Layl</div><div class="meaning">The Night</div><div class="actions"><a class="btn primary" href="pdf/092-al-layl.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/092-al-layl.pdf" download>Download</a></div></div></article><article class="card" data-search="093 ad-duha the morning hours"><div class="num">093</div><div class="info"><div class="name">Ad-Duha</div><div class="meaning">The Morning Hours</div><div class="actions"><a class="btn primary" href="pdf/093-ad-duha.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/093-ad-duha.pdf" download>Download</a></div></div></article><article class="card" data-search="094 ash-sharh the relief"><div class="num">094</div><div class="info"><div class="name">Ash-Sharh</div><div class="meaning">The Relief</div><div class="actions"><a class="btn primary" href="pdf/094-ash-sharh.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/094-ash-sharh.pdf" download>Download</a></div></div></article><article class="card" data-search="095 at-tin the fig"><div class="num">095</div><div class="info"><div class="name">At-Tin</div><div class="meaning">The Fig</div><div class="actions"><a class="btn primary" href="pdf/095-at-tin.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/095-at-tin.pdf" download>Download</a></div></div></article><article class="card" data-search="096 al-alaq the clot"><div class="num">096</div><div class="info"><div class="name">Al-Alaq</div><div class="meaning">The Clot</div><div class="actions"><a class="btn primary" href="pdf/096-al-alaq.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/096-al-alaq.pdf" download>Download</a></div></div></article><article class="card" data-search="097 al-qadr the power"><div class="num">097</div><div class="info"><div class="name">Al-Qadr</div><div class="meaning">The Power</div><div class="actions"><a class="btn primary" href="pdf/097-al-qadr.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/097-al-qadr.pdf" download>Download</a></div></div></article><article class="card" data-search="098 al-bayyinah the clear proof"><div class="num">098</div><div class="info"><div class="name">Al-Bayyinah</div><div class="meaning">The Clear Proof</div><div class="actions"><a class="btn primary" href="pdf/098-al-bayyinah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/098-al-bayyinah.pdf" download>Download</a></div></div></article><article class="card" data-search="099 az-zalzalah the earthquake"><div class="num">099</div><div class="info"><div class="name">Az-Zalzalah</div><div class="meaning">The Earthquake</div><div class="actions"><a class="btn primary" href="pdf/099-az-zalzalah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/099-az-zalzalah.pdf" download>Download</a></div></div></article><article class="card" data-search="100 al-adiyat the chargers"><div class="num">100</div><div class="info"><div class="name">Al-Adiyat</div><div class="meaning">The Chargers</div><div class="actions"><a class="btn primary" href="pdf/100-al-adiyat.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/100-al-adiyat.pdf" download>Download</a></div></div></article><article class="card" data-search="101 al-qariah the calamity"><div class="num">101</div><div class="info"><div class="name">Al-Qariah</div><div class="meaning">The Calamity</div><div class="actions"><a class="btn primary" href="pdf/101-al-qariah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/101-al-qariah.pdf" download>Download</a></div></div></article><article class="card" data-search="102 at-takathur the rivalry in worldly increase"><div class="num">102</div><div class="info"><div class="name">At-Takathur</div><div class="meaning">The Rivalry in Worldly Increase</div><div class="actions"><a class="btn primary" href="pdf/102-at-takathur.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/102-at-takathur.pdf" download>Download</a></div></div></article><article class="card" data-search="103 al-asr the declining day"><div class="num">103</div><div class="info"><div class="name">Al-Asr</div><div class="meaning">The Declining Day</div><div class="actions"><a class="btn primary" href="pdf/103-al-asr.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/103-al-asr.pdf" download>Download</a></div></div></article><article class="card" data-search="104 al-humazah the slanderer"><div class="num">104</div><div class="info"><div class="name">Al-Humazah</div><div class="meaning">The Slanderer</div><div class="actions"><a class="btn primary" href="pdf/104-al-humazah.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/104-al-humazah.pdf" download>Download</a></div></div></article><article class="card" data-search="105 al-fil the elephant"><div class="num">105</div><div class="info"><div class="name">Al-Fil</div><div class="meaning">The Elephant</div><div class="actions"><a class="btn primary" href="pdf/105-al-fil.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/105-al-fil.pdf" download>Download</a></div></div></article><article class="card" data-search="106 quraysh quraysh"><div class="num">106</div><div class="info"><div class="name">Quraysh</div><div class="meaning">Quraysh</div><div class="actions"><a class="btn primary" href="pdf/106-quraysh.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/106-quraysh.pdf" download>Download</a></div></div></article><article class="card" data-search="107 al-maun the small kindnesses"><div class="num">107</div><div class="info"><div class="name">Al-Maun</div><div class="meaning">The Small Kindnesses</div><div class="actions"><a class="btn primary" href="pdf/107-al-maun.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/107-al-maun.pdf" download>Download</a></div></div></article><article class="card" data-search="108 al-kawthar the abundance"><div class="num">108</div><div class="info"><div class="name">Al-Kawthar</div><div class="meaning">The Abundance</div><div class="actions"><a class="btn primary" href="pdf/108-al-kawthar.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/108-al-kawthar.pdf" download>Download</a></div></div></article><article class="card" data-search="109 al-kafirun the disbelievers"><div class="num">109</div><div class="info"><div class="name">Al-Kafirun</div><div class="meaning">The Disbelievers</div><div class="actions"><a class="btn primary" href="pdf/109-al-kafirun.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/109-al-kafirun.pdf" download>Download</a></div></div></article><article class="card" data-search="110 an-nasr the divine support"><div class="num">110</div><div class="info"><div class="name">An-Nasr</div><div class="meaning">The Divine Support</div><div class="actions"><a class="btn primary" href="pdf/110-an-nasr.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/110-an-nasr.pdf" download>Download</a></div></div></article><article class="card" data-search="111 al-masad the palm fiber"><div class="num">111</div><div class="info"><div class="name">Al-Masad</div><div class="meaning">The Palm Fiber</div><div class="actions"><a class="btn primary" href="pdf/111-al-masad.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/111-al-masad.pdf" download>Download</a></div></div></article><article class="card" data-search="112 al-ikhlas the sincerity"><div class="num">112</div><div class="info"><div class="name">Al-Ikhlas</div><div class="meaning">The Sincerity</div><div class="actions"><a class="btn primary" href="pdf/112-al-ikhlas.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/112-al-ikhlas.pdf" download>Download</a></div></div></article><article class="card" data-search="113 al-falaq the daybreak"><div class="num">113</div><div class="info"><div class="name">Al-Falaq</div><div class="meaning">The Daybreak</div><div class="actions"><a class="btn primary" href="pdf/113-al-falaq.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/113-al-falaq.pdf" download>Download</a></div></div></article><article class="card" data-search="114 an-nas mankind"><div class="num">114</div><div class="info"><div class="name">An-Nas</div><div class="meaning">Mankind</div><div class="actions"><a class="btn primary" href="pdf/114-an-nas.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="pdf/114-an-nas.pdf" download>Download</a></div></div></article>
+<article class="card" data-search="001 al-fatihah the opening"><div class="num">001</div><div class="info"><div class="name">Al-Fatihah</div><div class="meaning">The Opening</div><div class="actions"><a class="btn primary" href="pdf/001-al-fatihah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="002 al-baqarah the cow"><div class="num">002</div><div class="info"><div class="name">Al-Baqarah</div><div class="meaning">The Cow</div><div class="actions"><a class="btn primary" href="pdf/002-al-baqarah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="003 aal-imran family of imran"><div class="num">003</div><div class="info"><div class="name">Aal-Imran</div><div class="meaning">Family of Imran</div><div class="actions"><a class="btn primary" href="pdf/003-aal-imran.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="004 an-nisa the women"><div class="num">004</div><div class="info"><div class="name">An-Nisa</div><div class="meaning">The Women</div><div class="actions"><a class="btn primary" href="pdf/004-an-nisa.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="005 al-maidah the table spread"><div class="num">005</div><div class="info"><div class="name">Al-Maidah</div><div class="meaning">The Table Spread</div><div class="actions"><a class="btn primary" href="pdf/005-al-maidah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="006 al-anam the cattle"><div class="num">006</div><div class="info"><div class="name">Al-Anam</div><div class="meaning">The Cattle</div><div class="actions"><a class="btn primary" href="pdf/006-al-anam.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="007 al-araf the heights"><div class="num">007</div><div class="info"><div class="name">Al-Araf</div><div class="meaning">The Heights</div><div class="actions"><a class="btn primary" href="pdf/007-al-araf.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="008 al-anfal the spoils of war"><div class="num">008</div><div class="info"><div class="name">Al-Anfal</div><div class="meaning">The Spoils of War</div><div class="actions"><a class="btn primary" href="pdf/008-al-anfal.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="009 at-tawbah the repentance"><div class="num">009</div><div class="info"><div class="name">At-Tawbah</div><div class="meaning">The Repentance</div><div class="actions"><a class="btn primary" href="pdf/009-at-tawbah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="010 yunus jonah"><div class="num">010</div><div class="info"><div class="name">Yunus</div><div class="meaning">Jonah</div><div class="actions"><a class="btn primary" href="pdf/010-yunus.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="011 hud hud"><div class="num">011</div><div class="info"><div class="name">Hud</div><div class="meaning">Hud</div><div class="actions"><a class="btn primary" href="pdf/011-hud.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="012 yusuf joseph"><div class="num">012</div><div class="info"><div class="name">Yusuf</div><div class="meaning">Joseph</div><div class="actions"><a class="btn primary" href="pdf/012-yusuf.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="013 ar-rad the thunder"><div class="num">013</div><div class="info"><div class="name">Ar-Rad</div><div class="meaning">The Thunder</div><div class="actions"><a class="btn primary" href="pdf/013-ar-rad.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="014 ibrahim abraham"><div class="num">014</div><div class="info"><div class="name">Ibrahim</div><div class="meaning">Abraham</div><div class="actions"><a class="btn primary" href="pdf/014-ibrahim.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="015 al-hijr the rocky tract"><div class="num">015</div><div class="info"><div class="name">Al-Hijr</div><div class="meaning">The Rocky Tract</div><div class="actions"><a class="btn primary" href="pdf/015-al-hijr.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="016 an-nahl the bee"><div class="num">016</div><div class="info"><div class="name">An-Nahl</div><div class="meaning">The Bee</div><div class="actions"><a class="btn primary" href="pdf/016-an-nahl.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="017 al-isra the night journey"><div class="num">017</div><div class="info"><div class="name">Al-Isra</div><div class="meaning">The Night Journey</div><div class="actions"><a class="btn primary" href="pdf/017-al-isra.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="018 al-kahf the cave"><div class="num">018</div><div class="info"><div class="name">Al-Kahf</div><div class="meaning">The Cave</div><div class="actions"><a class="btn primary" href="pdf/018-al-kahf.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="019 maryam mary"><div class="num">019</div><div class="info"><div class="name">Maryam</div><div class="meaning">Mary</div><div class="actions"><a class="btn primary" href="pdf/019-maryam.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="020 ta-ha ta-ha"><div class="num">020</div><div class="info"><div class="name">Ta-Ha</div><div class="meaning">Ta-Ha</div><div class="actions"><a class="btn primary" href="pdf/020-ta-ha.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="021 al-anbiya the prophets"><div class="num">021</div><div class="info"><div class="name">Al-Anbiya</div><div class="meaning">The Prophets</div><div class="actions"><a class="btn primary" href="pdf/021-al-anbiya.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="022 al-hajj the pilgrimage"><div class="num">022</div><div class="info"><div class="name">Al-Hajj</div><div class="meaning">The Pilgrimage</div><div class="actions"><a class="btn primary" href="pdf/022-al-hajj.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="023 al-muminun the believers"><div class="num">023</div><div class="info"><div class="name">Al-Muminun</div><div class="meaning">The Believers</div><div class="actions"><a class="btn primary" href="pdf/023-al-muminun.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="024 an-nur the light"><div class="num">024</div><div class="info"><div class="name">An-Nur</div><div class="meaning">The Light</div><div class="actions"><a class="btn primary" href="pdf/024-an-nur.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="025 al-furqan the criterion"><div class="num">025</div><div class="info"><div class="name">Al-Furqan</div><div class="meaning">The Criterion</div><div class="actions"><a class="btn primary" href="pdf/025-al-furqan.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="026 ash-shuara the poets"><div class="num">026</div><div class="info"><div class="name">Ash-Shuara</div><div class="meaning">The Poets</div><div class="actions"><a class="btn primary" href="pdf/026-ash-shuara.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="027 an-naml the ant"><div class="num">027</div><div class="info"><div class="name">An-Naml</div><div class="meaning">The Ant</div><div class="actions"><a class="btn primary" href="pdf/027-an-naml.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="028 al-qasas the stories"><div class="num">028</div><div class="info"><div class="name">Al-Qasas</div><div class="meaning">The Stories</div><div class="actions"><a class="btn primary" href="pdf/028-al-qasas.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="029 al-ankabut the spider"><div class="num">029</div><div class="info"><div class="name">Al-Ankabut</div><div class="meaning">The Spider</div><div class="actions"><a class="btn primary" href="pdf/029-al-ankabut.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="030 ar-rum the romans"><div class="num">030</div><div class="info"><div class="name">Ar-Rum</div><div class="meaning">The Romans</div><div class="actions"><a class="btn primary" href="pdf/030-ar-rum.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="031 luqman luqman"><div class="num">031</div><div class="info"><div class="name">Luqman</div><div class="meaning">Luqman</div><div class="actions"><a class="btn primary" href="pdf/031-luqman.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="032 as-sajdah the prostration"><div class="num">032</div><div class="info"><div class="name">As-Sajdah</div><div class="meaning">The Prostration</div><div class="actions"><a class="btn primary" href="pdf/032-as-sajdah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="033 al-ahzab the confederates"><div class="num">033</div><div class="info"><div class="name">Al-Ahzab</div><div class="meaning">The Confederates</div><div class="actions"><a class="btn primary" href="pdf/033-al-ahzab.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="034 saba sheba"><div class="num">034</div><div class="info"><div class="name">Saba</div><div class="meaning">Sheba</div><div class="actions"><a class="btn primary" href="pdf/034-saba.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="035 fatir the originator"><div class="num">035</div><div class="info"><div class="name">Fatir</div><div class="meaning">The Originator</div><div class="actions"><a class="btn primary" href="pdf/035-fatir.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="036 ya-sin ya-sin"><div class="num">036</div><div class="info"><div class="name">Ya-Sin</div><div class="meaning">Ya-Sin</div><div class="actions"><a class="btn primary" href="pdf/036-ya-sin.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="037 as-saffat those who set the ranks"><div class="num">037</div><div class="info"><div class="name">As-Saffat</div><div class="meaning">Those Who Set the Ranks</div><div class="actions"><a class="btn primary" href="pdf/037-as-saffat.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="038 sad sad"><div class="num">038</div><div class="info"><div class="name">Sad</div><div class="meaning">Sad</div><div class="actions"><a class="btn primary" href="pdf/038-sad.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="039 az-zumar the groups"><div class="num">039</div><div class="info"><div class="name">Az-Zumar</div><div class="meaning">The Groups</div><div class="actions"><a class="btn primary" href="pdf/039-az-zumar.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="040 ghafir the forgiver"><div class="num">040</div><div class="info"><div class="name">Ghafir</div><div class="meaning">The Forgiver</div><div class="actions"><a class="btn primary" href="pdf/040-ghafir.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="041 fussilat explained in detail"><div class="num">041</div><div class="info"><div class="name">Fussilat</div><div class="meaning">Explained in Detail</div><div class="actions"><a class="btn primary" href="pdf/041-fussilat.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="042 ash-shura the consultation"><div class="num">042</div><div class="info"><div class="name">Ash-Shura</div><div class="meaning">The Consultation</div><div class="actions"><a class="btn primary" href="pdf/042-ash-shura.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="043 az-zukhruf the ornaments of gold"><div class="num">043</div><div class="info"><div class="name">Az-Zukhruf</div><div class="meaning">The Ornaments of Gold</div><div class="actions"><a class="btn primary" href="pdf/043-az-zukhruf.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="044 ad-dukhan the smoke"><div class="num">044</div><div class="info"><div class="name">Ad-Dukhan</div><div class="meaning">The Smoke</div><div class="actions"><a class="btn primary" href="pdf/044-ad-dukhan.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="045 al-jathiyah the crouching"><div class="num">045</div><div class="info"><div class="name">Al-Jathiyah</div><div class="meaning">The Crouching</div><div class="actions"><a class="btn primary" href="pdf/045-al-jathiyah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="046 al-ahqaf the wind-curved sandhills"><div class="num">046</div><div class="info"><div class="name">Al-Ahqaf</div><div class="meaning">The Wind-Curved Sandhills</div><div class="actions"><a class="btn primary" href="pdf/046-al-ahqaf.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="047 muhammad muhammad"><div class="num">047</div><div class="info"><div class="name">Muhammad</div><div class="meaning">Muhammad</div><div class="actions"><a class="btn primary" href="pdf/047-muhammad.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="048 al-fath the victory"><div class="num">048</div><div class="info"><div class="name">Al-Fath</div><div class="meaning">The Victory</div><div class="actions"><a class="btn primary" href="pdf/048-al-fath.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="049 al-hujurat the rooms"><div class="num">049</div><div class="info"><div class="name">Al-Hujurat</div><div class="meaning">The Rooms</div><div class="actions"><a class="btn primary" href="pdf/049-al-hujurat.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="050 qaf qaf"><div class="num">050</div><div class="info"><div class="name">Qaf</div><div class="meaning">Qaf</div><div class="actions"><a class="btn primary" href="pdf/050-qaf.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="051 adh-dhariyat the winnowing winds"><div class="num">051</div><div class="info"><div class="name">Adh-Dhariyat</div><div class="meaning">The Winnowing Winds</div><div class="actions"><a class="btn primary" href="pdf/051-adh-dhariyat.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="052 at-tur the mount"><div class="num">052</div><div class="info"><div class="name">At-Tur</div><div class="meaning">The Mount</div><div class="actions"><a class="btn primary" href="pdf/052-at-tur.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="053 an-najm the star"><div class="num">053</div><div class="info"><div class="name">An-Najm</div><div class="meaning">The Star</div><div class="actions"><a class="btn primary" href="pdf/053-an-najm.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="054 al-qamar the moon"><div class="num">054</div><div class="info"><div class="name">Al-Qamar</div><div class="meaning">The Moon</div><div class="actions"><a class="btn primary" href="pdf/054-al-qamar.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="055 ar-rahman the beneficent"><div class="num">055</div><div class="info"><div class="name">Ar-Rahman</div><div class="meaning">The Beneficent</div><div class="actions"><a class="btn primary" href="pdf/055-ar-rahman.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="056 al-waqiah the inevitable"><div class="num">056</div><div class="info"><div class="name">Al-Waqiah</div><div class="meaning">The Inevitable</div><div class="actions"><a class="btn primary" href="pdf/056-al-waqiah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="057 al-hadid the iron"><div class="num">057</div><div class="info"><div class="name">Al-Hadid</div><div class="meaning">The Iron</div><div class="actions"><a class="btn primary" href="pdf/057-al-hadid.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="058 al-mujadilah the pleading woman"><div class="num">058</div><div class="info"><div class="name">Al-Mujadilah</div><div class="meaning">The Pleading Woman</div><div class="actions"><a class="btn primary" href="pdf/058-al-mujadilah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="059 al-hashr the exile"><div class="num">059</div><div class="info"><div class="name">Al-Hashr</div><div class="meaning">The Exile</div><div class="actions"><a class="btn primary" href="pdf/059-al-hashr.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="060 al-mumtahanah she that is to be examined"><div class="num">060</div><div class="info"><div class="name">Al-Mumtahanah</div><div class="meaning">She That Is to Be Examined</div><div class="actions"><a class="btn primary" href="pdf/060-al-mumtahanah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="061 as-saff the ranks"><div class="num">061</div><div class="info"><div class="name">As-Saff</div><div class="meaning">The Ranks</div><div class="actions"><a class="btn primary" href="pdf/061-as-saff.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="062 al-jumuah friday"><div class="num">062</div><div class="info"><div class="name">Al-Jumuah</div><div class="meaning">Friday</div><div class="actions"><a class="btn primary" href="pdf/062-al-jumuah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="063 al-munafiqun the hypocrites"><div class="num">063</div><div class="info"><div class="name">Al-Munafiqun</div><div class="meaning">The Hypocrites</div><div class="actions"><a class="btn primary" href="pdf/063-al-munafiqun.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="064 at-taghabun the mutual disillusion"><div class="num">064</div><div class="info"><div class="name">At-Taghabun</div><div class="meaning">The Mutual Disillusion</div><div class="actions"><a class="btn primary" href="pdf/064-at-taghabun.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="065 at-talaq the divorce"><div class="num">065</div><div class="info"><div class="name">At-Talaq</div><div class="meaning">The Divorce</div><div class="actions"><a class="btn primary" href="pdf/065-at-talaq.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="066 at-tahrim the prohibition"><div class="num">066</div><div class="info"><div class="name">At-Tahrim</div><div class="meaning">The Prohibition</div><div class="actions"><a class="btn primary" href="pdf/066-at-tahrim.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="067 al-mulk the sovereignty"><div class="num">067</div><div class="info"><div class="name">Al-Mulk</div><div class="meaning">The Sovereignty</div><div class="actions"><a class="btn primary" href="pdf/067-al-mulk.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="068 al-qalam the pen"><div class="num">068</div><div class="info"><div class="name">Al-Qalam</div><div class="meaning">The Pen</div><div class="actions"><a class="btn primary" href="pdf/068-al-qalam.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="069 al-haqqah the reality"><div class="num">069</div><div class="info"><div class="name">Al-Haqqah</div><div class="meaning">The Reality</div><div class="actions"><a class="btn primary" href="pdf/069-al-haqqah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="070 al-maarij the ascending stairways"><div class="num">070</div><div class="info"><div class="name">Al-Maarij</div><div class="meaning">The Ascending Stairways</div><div class="actions"><a class="btn primary" href="pdf/070-al-maarij.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="071 nuh noah"><div class="num">071</div><div class="info"><div class="name">Nuh</div><div class="meaning">Noah</div><div class="actions"><a class="btn primary" href="pdf/071-nuh.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="072 al-jinn the jinn"><div class="num">072</div><div class="info"><div class="name">Al-Jinn</div><div class="meaning">The Jinn</div><div class="actions"><a class="btn primary" href="pdf/072-al-jinn.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="073 al-muzzammil the enshrouded one"><div class="num">073</div><div class="info"><div class="name">Al-Muzzammil</div><div class="meaning">The Enshrouded One</div><div class="actions"><a class="btn primary" href="pdf/073-al-muzzammil.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="074 al-muddaththir the cloaked one"><div class="num">074</div><div class="info"><div class="name">Al-Muddaththir</div><div class="meaning">The Cloaked One</div><div class="actions"><a class="btn primary" href="pdf/074-al-muddaththir.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="075 al-qiyamah the resurrection"><div class="num">075</div><div class="info"><div class="name">Al-Qiyamah</div><div class="meaning">The Resurrection</div><div class="actions"><a class="btn primary" href="pdf/075-al-qiyamah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="076 al-insan the human"><div class="num">076</div><div class="info"><div class="name">Al-Insan</div><div class="meaning">The Human</div><div class="actions"><a class="btn primary" href="pdf/076-al-insan.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="077 al-mursalat the emissaries"><div class="num">077</div><div class="info"><div class="name">Al-Mursalat</div><div class="meaning">The Emissaries</div><div class="actions"><a class="btn primary" href="pdf/077-al-mursalat.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="078 an-naba the great news"><div class="num">078</div><div class="info"><div class="name">An-Naba</div><div class="meaning">The Great News</div><div class="actions"><a class="btn primary" href="pdf/078-an-naba.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="079 an-naziat those who drag forth"><div class="num">079</div><div class="info"><div class="name">An-Naziat</div><div class="meaning">Those Who Drag Forth</div><div class="actions"><a class="btn primary" href="pdf/079-an-naziat.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="080 abasa he frowned"><div class="num">080</div><div class="info"><div class="name">Abasa</div><div class="meaning">He Frowned</div><div class="actions"><a class="btn primary" href="pdf/080-abasa.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="081 at-takwir the overthrowing"><div class="num">081</div><div class="info"><div class="name">At-Takwir</div><div class="meaning">The Overthrowing</div><div class="actions"><a class="btn primary" href="pdf/081-at-takwir.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="082 al-infitar the cleaving"><div class="num">082</div><div class="info"><div class="name">Al-Infitar</div><div class="meaning">The Cleaving</div><div class="actions"><a class="btn primary" href="pdf/082-al-infitar.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="083 al-mutaffifin the defrauding"><div class="num">083</div><div class="info"><div class="name">Al-Mutaffifin</div><div class="meaning">The Defrauding</div><div class="actions"><a class="btn primary" href="pdf/083-al-mutaffifin.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="084 al-inshiqaq the splitting open"><div class="num">084</div><div class="info"><div class="name">Al-Inshiqaq</div><div class="meaning">The Splitting Open</div><div class="actions"><a class="btn primary" href="pdf/084-al-inshiqaq.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="085 al-buruj the mansions of the stars"><div class="num">085</div><div class="info"><div class="name">Al-Buruj</div><div class="meaning">The Mansions of the Stars</div><div class="actions"><a class="btn primary" href="pdf/085-al-buruj.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="086 at-tariq the morning star"><div class="num">086</div><div class="info"><div class="name">At-Tariq</div><div class="meaning">The Morning Star</div><div class="actions"><a class="btn primary" href="pdf/086-at-tariq.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="087 al-ala the most high"><div class="num">087</div><div class="info"><div class="name">Al-Ala</div><div class="meaning">The Most High</div><div class="actions"><a class="btn primary" href="pdf/087-al-ala.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="088 al-ghashiyah the overwhelming"><div class="num">088</div><div class="info"><div class="name">Al-Ghashiyah</div><div class="meaning">The Overwhelming</div><div class="actions"><a class="btn primary" href="pdf/088-al-ghashiyah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="089 al-fajr the dawn"><div class="num">089</div><div class="info"><div class="name">Al-Fajr</div><div class="meaning">The Dawn</div><div class="actions"><a class="btn primary" href="pdf/089-al-fajr.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="090 al-balad the city"><div class="num">090</div><div class="info"><div class="name">Al-Balad</div><div class="meaning">The City</div><div class="actions"><a class="btn primary" href="pdf/090-al-balad.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="091 ash-shams the sun"><div class="num">091</div><div class="info"><div class="name">Ash-Shams</div><div class="meaning">The Sun</div><div class="actions"><a class="btn primary" href="pdf/091-ash-shams.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="092 al-layl the night"><div class="num">092</div><div class="info"><div class="name">Al-Layl</div><div class="meaning">The Night</div><div class="actions"><a class="btn primary" href="pdf/092-al-layl.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="093 ad-duha the morning hours"><div class="num">093</div><div class="info"><div class="name">Ad-Duha</div><div class="meaning">The Morning Hours</div><div class="actions"><a class="btn primary" href="pdf/093-ad-duha.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="094 ash-sharh the relief"><div class="num">094</div><div class="info"><div class="name">Ash-Sharh</div><div class="meaning">The Relief</div><div class="actions"><a class="btn primary" href="pdf/094-ash-sharh.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="095 at-tin the fig"><div class="num">095</div><div class="info"><div class="name">At-Tin</div><div class="meaning">The Fig</div><div class="actions"><a class="btn primary" href="pdf/095-at-tin.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="096 al-alaq the clot"><div class="num">096</div><div class="info"><div class="name">Al-Alaq</div><div class="meaning">The Clot</div><div class="actions"><a class="btn primary" href="pdf/096-al-alaq.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="097 al-qadr the power"><div class="num">097</div><div class="info"><div class="name">Al-Qadr</div><div class="meaning">The Power</div><div class="actions"><a class="btn primary" href="pdf/097-al-qadr.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="098 al-bayyinah the clear proof"><div class="num">098</div><div class="info"><div class="name">Al-Bayyinah</div><div class="meaning">The Clear Proof</div><div class="actions"><a class="btn primary" href="pdf/098-al-bayyinah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="099 az-zalzalah the earthquake"><div class="num">099</div><div class="info"><div class="name">Az-Zalzalah</div><div class="meaning">The Earthquake</div><div class="actions"><a class="btn primary" href="pdf/099-az-zalzalah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="100 al-adiyat the chargers"><div class="num">100</div><div class="info"><div class="name">Al-Adiyat</div><div class="meaning">The Chargers</div><div class="actions"><a class="btn primary" href="pdf/100-al-adiyat.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="101 al-qariah the calamity"><div class="num">101</div><div class="info"><div class="name">Al-Qariah</div><div class="meaning">The Calamity</div><div class="actions"><a class="btn primary" href="pdf/101-al-qariah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="102 at-takathur the rivalry in worldly increase"><div class="num">102</div><div class="info"><div class="name">At-Takathur</div><div class="meaning">The Rivalry in Worldly Increase</div><div class="actions"><a class="btn primary" href="pdf/102-at-takathur.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="103 al-asr the declining day"><div class="num">103</div><div class="info"><div class="name">Al-Asr</div><div class="meaning">The Declining Day</div><div class="actions"><a class="btn primary" href="pdf/103-al-asr.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="104 al-humazah the slanderer"><div class="num">104</div><div class="info"><div class="name">Al-Humazah</div><div class="meaning">The Slanderer</div><div class="actions"><a class="btn primary" href="pdf/104-al-humazah.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="105 al-fil the elephant"><div class="num">105</div><div class="info"><div class="name">Al-Fil</div><div class="meaning">The Elephant</div><div class="actions"><a class="btn primary" href="pdf/105-al-fil.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="106 quraysh quraysh"><div class="num">106</div><div class="info"><div class="name">Quraysh</div><div class="meaning">Quraysh</div><div class="actions"><a class="btn primary" href="pdf/106-quraysh.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="107 al-maun the small kindnesses"><div class="num">107</div><div class="info"><div class="name">Al-Maun</div><div class="meaning">The Small Kindnesses</div><div class="actions"><a class="btn primary" href="pdf/107-al-maun.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="108 al-kawthar the abundance"><div class="num">108</div><div class="info"><div class="name">Al-Kawthar</div><div class="meaning">The Abundance</div><div class="actions"><a class="btn primary" href="pdf/108-al-kawthar.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="109 al-kafirun the disbelievers"><div class="num">109</div><div class="info"><div class="name">Al-Kafirun</div><div class="meaning">The Disbelievers</div><div class="actions"><a class="btn primary" href="pdf/109-al-kafirun.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="110 an-nasr the divine support"><div class="num">110</div><div class="info"><div class="name">An-Nasr</div><div class="meaning">The Divine Support</div><div class="actions"><a class="btn primary" href="pdf/110-an-nasr.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="111 al-masad the palm fiber"><div class="num">111</div><div class="info"><div class="name">Al-Masad</div><div class="meaning">The Palm Fiber</div><div class="actions"><a class="btn primary" href="pdf/111-al-masad.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="112 al-ikhlas the sincerity"><div class="num">112</div><div class="info"><div class="name">Al-Ikhlas</div><div class="meaning">The Sincerity</div><div class="actions"><a class="btn primary" href="pdf/112-al-ikhlas.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="113 al-falaq the daybreak"><div class="num">113</div><div class="info"><div class="name">Al-Falaq</div><div class="meaning">The Daybreak</div><div class="actions"><a class="btn primary" href="pdf/113-al-falaq.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article><article class="card" data-search="114 an-nas mankind"><div class="num">114</div><div class="info"><div class="name">An-Nas</div><div class="meaning">Mankind</div><div class="actions"><a class="btn primary" href="pdf/114-an-nas.pdf" target="_blank" rel="noopener">Open PDF</a></div></div></article>
 </div><div class="empty" id="empty">No Surahs found.</div>
 
 <nav class="learn-nav" aria-label="Quran learning sections">
@@ -63,28 +676,63 @@
   <details><summary>Is this website a source of religious rulings?</summary><p>No. It is a navigation and reading resource. For religious rulings, detailed interpretation, or recitation correction, consult qualified scholars and teachers.</p></details>
   <details><summary>Are all translations and explanations identical?</summary><p>No. Translations are interpretations of meaning and may differ in wording. Refer to a trusted translation and its publisher information.</p></details>
 </section>
-
-<section class="editorial-grid" id="about"><article class="editorial-card about-card"><div class="eyebrow">OUR PURPOSE</div><h2>A simple place to return to the Quran.</h2><p>This independent project is designed to make the Surah collection easier to browse. Its focus is clarity, calm presentation, and straightforward access to the available PDF editions.</p><span class="ornament">۞</span></article><article class="editorial-card guide-card" id="guide"><div class="eyebrow">READ WITH CARE</div><h2>A gentle reading guide</h2><ol><li><b>Choose a Surah.</b><span>Use the search box to find a chapter.</span></li><li><b>Open the PDF.</b><span>Read it in your browser or download it.</span></li><li><b>Read thoughtfully.</b><span>Take your time and consult a trusted teacher or reliable tafsir for deeper understanding.</span></li></ol></article></section>
-<section class="knowledge-strip"><div class="eyebrow">GETTING TO KNOW THE QURAN</div><h2>One Book. Many chapters. A lifetime of reflection.</h2><div class="knowledge-columns"><div><span class="knowledge-number">01</span><h3>Surah</h3><p>A Surah is a chapter of the Quran. The Quran contains 114 Surahs, each with its own name and place in the Mushaf.</p></div><div><span class="knowledge-number">02</span><h3>Juz</h3><p>The Quran is also divided into 30 parts, commonly called Juz, to help organise reading and completion over time.</p></div><div><span class="knowledge-number">03</span><h3>Makki & Madani</h3><p>Surahs are traditionally described as Makki or Madani according to the period of revelation, before or after the Hijrah.</p></div></div></section>
-<section class="faq-section" id="faq"><div class="eyebrow">HELP & INFORMATION</div><h2>Frequently asked questions</h2><details><summary>How do I find a Surah?</summary><p>Type its name, English meaning, or number into the search field above the Surah list.</p></details><details><summary>Can I read a PDF without downloading it?</summary><p>Yes. Select “Open PDF” to view the file in a new browser tab. You can use “Download” to save it to your device.</p></details><details><summary>Are these PDFs an authoritative source for religious rulings?</summary><p>This website is a document directory, not a source of religious rulings. For interpretation, translation questions, or rulings, consult qualified scholars and trusted editions.</p></details><details><summary>May I redistribute the PDFs?</summary><p>Please respect the rights and licence terms of each edition. Do not copy or redistribute files unless you have permission from the relevant rights holder.</p></details></section>
 </main>
-<footer class="lux-footer"><div class="footer-brand">۞ <span>AL-QURAN</span></div><p>A calm, accessible index for exploring the 114 Surahs.</p><div class="footer-links"><a href="#top">Back to top ↑</a><a href="#library">Surah library</a><a href="#faq">Help & FAQ</a></div><small>Respect the rights and licence terms of the PDF editions. Verify religious questions with trusted scholarly sources.</small></footer>
+<footer>Al-Quran · Free access for everyone<br>Verify Quran text and translation against a trusted edition.</footer>
 <script>
-const search=document.getElementById('search');
-const cards=[...document.querySelectorAll('.card')];
-const count=document.getElementById('count');
-const empty=document.getElementById('empty');
-search.addEventListener('input',()=>{
- const q=search.value.trim().toLowerCase(); let shown=0;
- cards.forEach(card=>{const match=card.dataset.search.includes(q);card.hidden=!match;if(match)shown++;});
- count.textContent=shown+' of 114 Surahs';
- empty.style.display=shown?'none':'block';
+document.addEventListener("DOMContentLoaded", () => {
+  const search = document.getElementById("search");
+  const cards = [...document.querySelectorAll(".card")];
+  const count = document.getElementById("count");
+  const empty = document.getElementById("empty");
+
+  if (!search || !cards.length || !count || !empty) {
+    console.error("Search elements not found.");
+    return;
+  }
+
+  function normalize(value) {
+    return value
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[-_'’]/g, " ")
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  search.addEventListener("input", () => {
+    const query = normalize(search.value);
+    const terms = query.split(" ").filter(Boolean);
+    let shown = 0;
+
+    cards.forEach(card => {
+      const searchableText = normalize(
+        (card.dataset.search || "") + " " + card.textContent
+      );
+
+      const number = card.querySelector(".num")?.textContent.trim() || "";
+      const numberMatch = /^\d+$/.test(query) &&
+        Number(number) === Number(query);
+
+      const textMatch = terms.every(term =>
+        searchableText.includes(term)
+      );
+
+      const match = !query || numberMatch || textMatch;
+
+      card.hidden = !match;
+      if (match) shown++;
+    });
+
+    count.textContent = shown + " of " + cards.length + " Surahs";
+    empty.style.display = shown ? "none" : "block";
+  });
 });
 </script>
+
+
 <script src="animations.js"></script>
 <script src="surah-info.js"></script>
 </body>
 </html>
-
-
-
